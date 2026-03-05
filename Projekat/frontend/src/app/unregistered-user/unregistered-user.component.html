@@ -1,0 +1,130 @@
+<div class="page-wrapper">
+
+  <div class="background-blur"></div>
+
+  <!-- Header -->
+  <header class="white-header">
+    <nav>
+      <a class="nav-link" href="/register">Registruj se</a>
+      <a class="nav-link" href="/changePassword">Promeni lozinku</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    
+  </main>
+
+  <main class="white-box" >
+    <div class="tabs">
+      <span 
+        class="tab" 
+        [ngClass]="{'selected-tab': selectedView === 'konferencije'}" 
+        (click)="selectedView = 'konferencije'">
+        Sve konferencije
+      </span>
+      <span 
+        class="tab" 
+        [ngClass]="{'selected-tab': selectedView === 'radovi'}" 
+        (click)="selectedView = 'radovi'">
+        Svi radovi
+      </span>
+    </div>
+
+    @if (selectedView == 'konferencije') {
+      <!-- Tabela konferencija -->
+      @if (sveKonferencije.length > 0) {
+        <section class="conference-table-section">
+          <table class="conference-table">
+            <thead>
+              <tr>
+                <th>Naziv</th>
+                <th>Mesto</th>
+                <th>Vreme održavanja</th>
+                <th>Period prijava</th>
+                <th>Oblast</th>
+                <th>Maksimalan broj radova</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (konf of sveKonferencije; track konf.id) {
+                <tr [ngClass]="statusKonferencije(konf)">
+                  <td>{{ konf.naziv }}</td>
+                  <td>{{ konf.mesto }}</td>
+                  <td>
+                    {{ konf.vreme_odrzavanja_od | date:'dd.MM.yyyy. HH:mm' }} -
+                    {{ konf.vreme_odrzavanja_do | date:'dd.MM.yyyy. HH:mm' }}
+                  </td>
+                  <td>
+                    {{ konf.pocetak_prijave | date:'dd.MM.yyyy. HH:mm' }} -
+                    {{ konf.zavrsetak_prijave | date:'dd.MM.yyyy. HH:mm' }}
+                  </td>
+                  <td>{{ konf.oblast }}</td>
+                  <td>{{ konf.ogranicenje_broj_radova }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+      @else {
+        <ng-template #nemaKonferencija>
+          <p>Nema dostupnih konferencija.</p>
+        </ng-template>
+      }
+    }
+
+    @if (selectedView == 'radovi') {
+      <section class="search-section">
+      <form (submit)="pretraziRadove($event)">
+        <input type="text" placeholder="Naslov rada" [(ngModel)]="filter.naslov" name="naslov">
+        <input type="text" placeholder="Oblast" [(ngModel)]="filter.oblast" name="oblast">
+        <input type="text" placeholder="Autor" [(ngModel)]="filter.autor" name="autor">
+        <button type="submit">Pretraži</button>
+      </form>
+    </section>
+     
+      @if (sviRadovi.length > 0) {
+        <section class="conference-table-section">
+          <table class="conference-table">
+            <thead>
+              <tr>
+                <th>Naslov rada</th>
+                <th>Autori</th>
+                <th>Kljucne reci</th>
+                <th>Apstrakt</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (rad of sviRadovi; track rad.id) {
+                <tr>
+                  <td>{{ rad.naslov }}</td>
+                  <td>
+                    <div class="autor-lista-wrapper"> 
+                      @for (autor of rad.svi_autori.split(','); track autor) {
+                        <div class="autor-ime">{{ autor.trim() }}</div>
+                      }
+                    </div>
+                  </td>
+                  <td>{{ rad.kljucne_reci }}</td>
+                  <td>{{ rad.apstrakt }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+      @else {
+        <ng-template #nemaKonferencija>
+          <p>Nema dostupnih radova.</p>
+        </ng-template>
+      }
+    }
+    
+    </main>
+
+  <!-- Footer -->
+  <footer class="white-footer">
+    <p>© 2025 Konferencijski sistem</p>
+  </footer>
+
+</div>

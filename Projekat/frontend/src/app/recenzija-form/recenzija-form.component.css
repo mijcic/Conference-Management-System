@@ -1,0 +1,584 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+* {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+    'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: black; 
+}
+
+.login-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.background-blur {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('/assets/main-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05); 
+  z-index: 0;
+}
+
+.white-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 40px 60px;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+}
+
+.white-box h1 {
+  margin-bottom: 20px;
+  color: #00BFA6;
+}
+
+.white-box label {
+  font-size: 18px;
+  color: #444;
+}
+
+.white-box input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.white-box input:focus {
+  border: 2px solid #00BFA6;
+  outline: none;
+}
+
+.white-box button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #00BFA6;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.white-box button:hover {
+  background-color: #009E8A;
+  transform: scale(1.05);
+}
+
+.white-box a {
+  color: #00BFA6;
+  text-decoration: none;
+}
+
+.white-box a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  color: #E53935;
+  font-size: 15px !important;
+  display: inline-flex;
+  align-items: flex-start;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.error-message img {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 6px;
+}
+
+.recenzija-box {
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  padding: 40px 50px;
+  color: #333;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007f8c;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #00bfa6;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  background-color: #00bfa6;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover:not([disabled]) {
+  background-color: #009f8b;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.info-text {
+  font-size: 14px;
+  color: #666;
+  background: #f9f9f9;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.message {
+  text-align: center;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.rad-info p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.page-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* fiksna pozadina */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.background-blur {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('/assets/main-background.jpg');
+  backdrop-filter: blur(6px);
+  z-index: 0;
+}
+
+.white-box.recenzija-box {
+  position: relative;
+  z-index: 1;
+  width: 900px;
+  height: 700px; /* fiksna visina */
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  padding: 30px 40px;
+  color: #333;
+  overflow-y: auto; /* skrol unutar bele kutije */
+  scrollbar-width: thin;
+  scrollbar-color: #00bfa6 #f0f0f0;
+}
+
+/* lepsi scrollbar za Chrome */
+.white-box.recenzija-box::-webkit-scrollbar {
+  width: 8px;
+}
+.white-box.recenzija-box::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+.white-box.recenzija-box::-webkit-scrollbar-thumb {
+  background-color: #00bfa6;
+  border-radius: 8px;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #007f8c;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #00bfa6;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  background-color: #00BFA6;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover:not([disabled]) {
+  background-color: #009f8b;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.info-text {
+  font-size: 14px;
+  color: #666;
+  background: #f9f9f9;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.message {
+  text-align: center;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.rad-info p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Dugme Sačuvaj draft – narandžasto */
+.btn-draft {
+  background-color: #E67E22 !important; /* narandžasta */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-draft:hover {
+  background-color: #D35400 !important; /* tamnija narandžasta */
+  transform: scale(1.05);
+}
+
+/* Dugme Preuzmi PDF – ljubičasto */
+.btn-pdf {
+  background-color: #9B59B6 !important; /* ljubičasta */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-pdf:hover {
+  background-color: #8E44AD !important; /* tamnija ljubičasta */
+  transform: scale(1.05);
+}
+
+@media print {
+  #pdf-content {
+    width: 210mm;
+    min-height: 297mm;
+    background: white !important;
+    color: black !important;
+    padding: 20mm !important;
+    font-family: "Times New Roman", serif !important;
+    font-size: 12pt !important;
+    box-shadow: none !important;
+  }
+}
+.form-container input,
+.form-container textarea {
+  border: 1px solid #000;
+  padding: 4px;
+}
+
+h2, h3 {
+  text-align: center;
+  font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+/* --- Stilovi za print/PDF (ključni za identičan izgled) --- */
+@media print {
+    /* Skriva dugmad za slanje u PDF-u */
+    .buttons {
+        display: none !important;
+    }
+
+    /* Standardni inputi (Ocene) se prikazuju kao linije */
+    .recenzija-box .print-input {
+        border: none !important;
+        border-bottom: 1px solid black !important; /* Ovo stvara liniju */
+        padding: 0 5px !important;
+        margin: 0 !important;
+        background: none !important;
+        text-align: right;
+        width: 150px; /* Prilagodite širinu da se poklopi sa slikom */
+        display: inline-block;
+        box-sizing: border-box;
+    }
+
+    /* Polja za komentare (textarea) */
+    .recenzija-box textarea {
+        border: 1px solid black !important; /* Pravi okvir oko polja */
+        padding: 5px !important;
+        height: 80px; /* Prilagodite visinu */
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Kvadratići za Preporuke (Sekcija V) */
+    .recenzija-box .print-checkbox {
+        -webkit-appearance: none; /* Skriva default stil za checkbox */
+        -moz-appearance: none;
+        appearance: none;
+        width: 15px; /* Veličina kvadrata */
+        height: 15px;
+        border: 1px solid black; /* Okvir kvadrata */
+        background-color: transparent;
+        margin-left: 10px;
+        position: absolute;
+        right: 0; /* Postavite ih desno */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Ako je checkbox čekiran, stavite 'X' ili boju (opcionalno) */
+    .recenzija-box .print-checkbox:checked {
+        /* Opcionalno: Možete koristiti font ikone ili sliku za 'X', ali najlakše je boja ili pozadina */
+        background-color: black;
+    }
+
+    /* Prilagođavanje izgleda labela za sekciju V da se poravnaju */
+    .recenzija-box section:nth-child(5) .form-group {
+        position: relative;
+        padding-right: 30px; /* Dovoljno prostora za checkbox */
+    }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 15px;
+  align-items: center; /* centriranje label i checkbox grupe */
+}
+
+/* Naslov sekcije */
+.checkbox-wrapper .form-label {
+  margin-bottom: 8px;
+  font-weight: bold;
+  text-align: center; /* centriraj tekst */
+  font-size: 16px;
+  color: #444;
+}
+
+/* Grupa checkboxova horizontalno (wrap ako nema mesta) */
+.checkbox-group {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center; /* centriraj checkboxove horizontalno */
+  align-items: center;
+}
+
+/* Label za svaki checkbox */
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* razmak između checkboxa i teksta */
+  cursor: pointer;
+  font-size: 15px;
+  color: #444;
+}
+
+/* Stil checkboxa */
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  -webkit-appearance: none; /* ukloni default checkbox */
+  -moz-appearance: none;
+  appearance: none;
+  border: 2px solid #00BFA6;
+  border-radius: 4px;
+  position: relative;
+  background-color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Kada je checkbox označen */
+.checkbox-group input[type="checkbox"]:checked {
+  background-color: #00BFA6; /* boja checkboxa kada je checked */
+  border-color: #00BFA6;
+}
+
+/* Štiklica */
+.checkbox-group input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column; /* postavlja checkboxove jedan ispod drugog */
+  gap: 6px; /* razmak između checkboxova (smanjeno sa 20px) */
+  align-items: flex-start; /* poravnava levo */
+}
+
+/* Label za svaki checkbox */
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* razmak između checkboxa i teksta */
+  cursor: pointer;
+  font-size: 15px;
+  color: #444;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column; /* svaki checkbox u svom redu */
+  gap: 4px; /* vertikalni razmak između redova */
+  align-items: flex-start; /* poravnanje levo */
+  margin: 0; /* uklanja dodatni margin koji može dolaziti od labela */
+  padding: 0;
+}
+
+.checkbox-group label {
+  margin: 0; /* uklanja marginu labela koja pravi dodatni razmak */
+}
+
+.white-box.recenzija-box {
+  position: relative;
+  z-index: 1;
+  width: 900px;
+  height: 700px; /* fiksna visina */
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  padding: 30px 40px;
+  color: #333;
+
+  /* SKROL UNUTAR BOX-A */
+  overflow-y: auto; /* vertikalni scroll */
+  overflow-x: hidden; /* sakrij horizontalni scroll */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #00bfa6 #f0f0f0;
+}
+
+/* Lepsi scrollbar za Chrome/Safari */
+.white-box.recenzija-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.white-box.recenzija-box::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.white-box.recenzija-box::-webkit-scrollbar-thumb {
+  background-color: #00bfa6;
+  border-radius: 8px;
+}

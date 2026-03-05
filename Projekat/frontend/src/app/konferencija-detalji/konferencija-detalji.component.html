@@ -1,0 +1,250 @@
+<div class="page-wrapper">
+    <div class="background-blur"></div>
+
+    <header class="white-header">
+        <nav>
+            <a class="nav-link" [class.active]="activeSection == 'detalji'" (click)="setActiveSection('detalji')">Svi radovi</a>
+            <a class="nav-link" href="/changePassword">Promeni lozinku</a>
+            <a class="nav-link" (click)="odjaviSe()">Odjavi se</a>
+        </nav>
+    </header>
+
+    @if (activeSection == 'detalji') {
+        <main class="white-box wide-box">
+          @if (selectedWorkIdForReview === null) { 
+            <h3>Svi radovi</h3>
+
+            <div class="sort-controls">
+              <h5>Sortiraj po:</h5>
+              <button class="sort-button" [class.active-sort]="sortField === 'id'" (click)="promeniSortiranje('id')">
+                ID
+                @if (sortField == 'id') {<span>{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>}
+              </button>
+              <button class="sort-button" [class.active-sort]="sortField === 'naslov'" (click)="promeniSortiranje('naslov')">
+                Naslov rada
+                @if (sortField == 'naslov') {<span>{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>}
+              </button>
+              <button class="sort-button" [class.active-sort]="sortField === 'prosek'" (click)="promeniSortiranje('prosek')">
+                Prosečan broj bodova
+                @if (sortField == 'prosek') {<span>{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>}
+              </button>
+            </div>
+
+            <div class="full-table-wrapper">
+              <table class="full-table" style="width: 100%; border-collapse: collapse; text-align: center;"> 
+                <thead>
+                    <tr>
+                        <th>ID rada</th>
+                        <th>Naslov rada</th>
+                        <th>Svi autori</th>
+                        <th>Autori za korespodenciju</th>
+                        <th>Recenzenti i ocene po oblastima</th>
+                        <th>Prosečan broj bodova</th>
+                        
+                        <th>Akcije</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (rad of sortiraniRadoviArray; track rad.id) {
+                        <tr>
+                            <td>{{ rad.id }}</td>
+                            <td style="text-align: left;">{{ rad.naslov }}</td> 
+                          
+                            <td style="text-align: left; padding: 5px;">
+                              <table style="width: 100%; border-collapse: collapse;">
+                                @for (autor of rad.svi_autori.split(','); track autor) {
+                                  <tr>
+                                    <td style="border: 1px solid white; padding: 2px 5px;">{{ autor.trim() }}</td>
+                                  </tr>
+                                }
+                              </table>
+                            </td>
+                            <td style="text-align: left; padding: 5px;">
+                              <table style="width: 100%; border-collapse: collapse;">
+                                @for (autor of rad.autori_za_korespodenciju.split(','); track autor) {
+                                  <tr>
+                                    <td style="border: 1px solid white; padding: 2px 5px;">{{ autor.trim() }}</td>
+                                  </tr>
+                                }
+                              </table>
+                            </td>
+
+                            <td style="padding: 0;">
+                                <div style="overflow-x: auto;"> 
+                                <table class="inner-table" style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: left; padding-left: 5px;">Recenzent</th>
+                                            @for (oblast of rad.oblast.split(','); track oblast) {
+                                                <th>{{ oblast.trim() }}</th>
+                                            }
+                                            <th style="width: 60px;">Broj recenzija</th>
+                                            <th style="width: 60px;">Izaberi</th> </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (r of recenzentiZaKonferencijuObj; track r) {
+                                            <tr [class.crveno]="brojDosadasnjihRecenzija(r) > 5">
+                                                <td style="text-align: left; padding: 5px 0 5px 5px;"> 
+                                                    <label style="display: inline-block; margin: 0; padding: 0;">
+                                                        @if (isKorisnik(r)) {{{ r.ime }} {{ r.prezime }}}
+                                                        @else {{{ r }}}
+                                                    </label>
+                                                </td>
+
+                                                @for (oblast of rad.oblast.split(','); track oblast) {
+                                                    <td>
+                                                        {{
+                                                            getOcenaZaRecenzenta(
+                                                                isString(r) ? r : r.mejl,
+                                                                oblast.trim()
+                                                            )
+                                                        }}
+                                                    </td>
+                                                }
+                                                <td>
+                                                    {{ brojDosadasnjihRecenzija(r) }}
+                                                </td>
+
+                                                <td>
+                                                    <input
+                                                        type="checkbox"
+                                                        [value]="isString(r) ? r : r.mejl"
+                                                        (change)="odaberiRecenzenta(rad, r)"
+                                                        [checked]="jeOdabran(rad, r)"
+                                                        style="margin: 0;"
+                                                    />
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+
+                                @if (message != "") {
+        <div class="error-message">
+            <img src="assets/icons/warning.png" width="18" height="18">
+            {{message}}
+        </div>
+    }
+                                </div>
+                            </td>
+
+                            <td>
+                                <p> {{ izracunajProsekZaRad(rad.id) }}</p>
+                            </td>
+
+                            <td>
+                                <div>
+                                    @if (rad.status != 'predat na recenziju') {
+                                        <input type="datetime-local" [(ngModel)]="rokZaRecenziju">
+                                        <button class="btn-step" (click)="posaljiNaRecenziju(rad)">Pošalji recenzentima</button>
+                                    }
+
+                                    @if (radoviIRecenzije[rad.id]) {
+                                        <div style="margin-top: 10px;">
+                                            <p>Primljene recenzije: **{{ brojZavrsenihRecenzija(rad.id) }} / {{ brojUkupnoRecenzija(rad.id) }}**</p>
+
+                                            @if (brojZavrsenihRecenzija(rad.id) < 2) {
+                                                <div style="margin-top: 10px; border: 1px dashed #ccc; padding: 5px;">
+                                                    <p style="font-size: 0.9em;">Nije primljen dovoljan broj recenzija (Pošalji dodatnom recenzentu)</p>
+                                                    <input type="datetime-local" [(ngModel)]="noviRok[rad.id]">
+                                                    <button class="btn-success" (click)="posaljiDodatnomRecenzentu(rad)">Pošalji dodatnom recenzentu</button>
+                                                </div>
+                                            }
+
+                                            @if (brojZavrsenihRecenzija(rad.id) >= 2 || jeRokProsao(rad.id)) {
+                                                <div style="margin-top: 15px;">
+                                                    <button class="btn-secondary-nav" (click)="prikaziRecenzije(rad)" style="margin-bottom: 5px;">Prikaži recenzije</button>
+                                                    <br>
+                                                    <button class="btn-primary" (click)="prihvatiRad(rad)" style="margin-right:5px;">Prihvati rad</button>
+                                                    <button class="btn-danger" (click)="odbijRad(rad)">Odbij rad</button>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                            <td>{{ rad.status }}</td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+            </div>
+          }
+          @else {
+            @if (selectedWork && radoviIRecenzije[selectedWork.id]) {
+        <div class="review-display-container"> 
+            
+            <div class="review-header-row">
+                <button class="btn-back-tiny" (click)="vratiSeNaRadove()">
+                    ← Nazad
+                </button>
+                <h3 style="margin: 0;">Recenzije za rad sa ID-jem: {{ selectedWork.id }}</h3>
+            </div>
+            
+            <div class="review-summary-box">
+                <p>Naslov rada: <b>{{ selectedWork.naslov }}</b></p>
+                <p>Primljene recenzije: **{{ brojZavrsenihRecenzija(selectedWork.id) }} / {{ brojUkupnoRecenzija(selectedWork.id) }}**</p>
+            </div>
+            
+            <table class="review-table-centered">
+                <thead>
+                    <tr style="text-align: center;">
+                        <th style="width: 12%;">Recenzent</th>
+                        <th>Relevantnost</th>
+                        <th>Originalnost</th>
+                        <th>Primenljivost</th>
+                        <th>Doprinos</th>
+                        <th>Vec je publikovan rad</th>
+                        <th>Konciznost</th>
+                        <th>Formatiranje</th>
+                        <th>Reference</th>
+                        <th>Naslov odgovara</th>
+                        <th>Opsta ocena</th>
+                        <th>Ukupna ocena</th>
+                        <th>Ukupno bodova</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (rec of radoviIRecenzije[selectedWork.id]; track rec) {
+                        <tr style="text-align: center;">
+                            <td style="text-align: left;">
+                                @if (recenzentiMap[rec.recenzent_mejl]) {
+                                    {{ recenzentiMap[rec.recenzent_mejl]?.ime + " " + recenzentiMap[rec.recenzent_mejl]?.prezime }}
+                                } @else {
+                                    {{ rec.recenzent_mejl }}
+                                }
+                            </td>
+                            <td>{{ rec.ocene.relevantnost || '-' }}</td>
+                            <td>{{ rec.ocene.originalnost || '-' }}</td>
+                            <td>{{ rec.ocene.primenljivost || '-' }}</td>
+                            <td>{{ rec.ocene.doprinos || '-' }}</td>
+                            <td>{{ rec.ocene.vecPublikovao || '-' }}</td>
+                            <td>{{ rec.ocene.konciznost || '-' }}</td>
+                            <td>{{ rec.ocene.formatiranje || '-' }}</td>
+                            <td>{{ rec.ocene.reference || '-' }}</td>
+                            <td>{{ rec.ocene.naslovOdgovara || '-' }}</td>
+                            <td>{{ rec.ocene.opstaOcena || '-' }}</td>
+                            <td>{{ rec.ocene.ukupnaOcena || '-' }}</td>
+                            <td>{{ izracunajUkupneBodove(rec) }}</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+        
+          }
+           @if (message != "") {
+        <div class="error-message">
+            <img src="assets/icons/warning.png" width="18" height="18">
+            {{message}}
+        </div>
+    }
+        </main>
+    }
+
+    <footer class="white-footer">
+        <p>© 2025 Konferencijski sistem</p>
+    </footer>
+</div>

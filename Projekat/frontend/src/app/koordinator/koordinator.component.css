@@ -1,0 +1,1560 @@
+/* Globalno font i reset */
+* {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+    'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background-color: black;
+  overflow: hidden;
+}
+
+/* Pozadina stranice */
+.background-blur {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)),
+    url('/assets/main-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+/* Header fiksiran na vrhu */
+.white-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.2); /* mutna pozadina */
+  padding: 28px 0;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Header linkovi */
+.white-header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.white-header .nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: normal;
+  transition: color 0.3s;
+}
+
+.white-header .nav-link.active {
+  color: #00BFA6; /* zelena za aktivnu sekciju */
+  font-weight: bold;
+  text-decoration: none; /* uklanja podvlačenje */
+}
+
+.white-header .nav-link:hover:not(.active) {
+  color: #a8ffd1; /* blago svetlija bela pri hoveru */
+}
+
+/* Footer fiksiran na dnu */
+.white-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  text-align: center;
+  color: white;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+}
+
+/* Glavni sadržaj između headera i footera */
+/* main.white-box {
+  position: relative;
+  z-index: 5;
+  margin: 100px auto 80px;
+  max-width: 600px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 1);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);
+  color: #333;
+  text-align: center; 
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  transition: max-width 0.3s ease;
+} */
+
+main.white-box {
+  position: relative;
+  z-index: 5;
+  margin: 90px auto 70px; /* malo podignuto sve */
+  max-width: 600px;
+  padding: 25px 40px 35px; /* manje paddinga gore */
+  background: rgba(255, 255, 255, 1);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);
+  color: #333;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: flex-start; ← po želji možeš dodati ovo da počinje od vrha */
+  transition: max-width 0.3s ease;
+}
+
+/* Naslovi unutar sadržaja */
+main.white-box h1, main.white-box h2, main.white-box h3, main.white-box h4 {
+  color: #00BFA6;
+  margin-bottom: 15px;
+}
+
+main.white-box h3 {
+  color: #00BFA6;
+  margin-bottom: 10px;
+}
+
+/* Tabele unutar sadržaja */
+main.white-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+main.white-box table th,
+main.white-box table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+/* Inputi, selecti, textarea unutar sadržaja */
+main.white-box input,
+main.white-box select,
+main.white-box textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+main.white-box input:focus,
+main.white-box select:focus,
+main.white-box textarea:focus {
+  border: 2px solid #00BFA6;
+  outline: none;
+}
+
+/* Dugmad */
+main.white-box button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.main-white-box .btn-primary { background-color: #00BFA6; color: #fff; }
+main.white-box .btn-primary:hover { background-color: #009E8A; transform: scale(1.05); }
+main.white-box .btn-secondary { background-color: #6c757d; color: #fff; }
+main.white-box .btn-secondary:hover { background-color: #5a6268; transform: scale(1.05); }
+main.white-box .btn-success { background-color: #28a745; color: #fff; }
+main.white-box .btn-success:hover { background-color: #218838; transform: scale(1.05); }
+main.white-box .btn-danger { background-color: #dc3545; color: #fff; }
+main.white-box .btn-danger:hover { background-color: #c82333; transform: scale(1.05); }
+main.white-box .btn-outline-secondary { border: 1px solid #6c757d; color: #6c757d; }
+main.white-box .btn-outline-secondary:hover { background-color: #6c757d; color: #fff; }
+
+/* Poravnanje sekcija unutar sadržaja */
+.section {
+  padding: 20px;
+  border-radius: 10px;
+  background-color: transparent; /* default */
+}
+
+.active-section {
+  color: #00BFA6;
+  font-weight: bold;
+  background-color: rgba(0,191,166,0.1); /* blago obeležena aktivna sekcija */
+  transition: background-color 0.3s ease;
+}
+
+/* Error poruke */
+.error-message {
+  color: #E53935;
+  font-size: 15px !important;
+  display: inline-flex;
+  align-items: flex-start;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.error-message img {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 6px;
+}
+
+
+/* Linkovi u tabelama i sadržaju */
+main.white-box a {
+  color: #00BFA6;
+  text-decoration: none;
+}
+
+main.white-box a:hover {
+  text-decoration: underline;
+}
+
+/* Kada prelaziš mišem preko linkova u headeru */
+.white-header .nav-link {
+  cursor: pointer; /* pokazivač ruka */
+}
+
+.white-header .nav-link:hover {
+  color: #a8ffd1; /* svetlija boja pri hoveru */
+}
+
+/* Kada prelaziš mišem preko linkova u glavnom sadržaju */
+main.white-box a {
+  cursor: pointer; /* pokazivač ruka */
+}
+
+main.white-box a:hover {
+  text-decoration: underline;
+  color: #009E8A; /* promena boje na hover */
+}
+
+.conference-details {
+  background: white;
+  padding: 10px 15px 15px;
+  width: 500px;
+  margin: 10px auto 10px; /* smanjeno sa 25px da bude bliže naslovu */
+  border-radius: 10px;
+}
+
+/* manji razmak ispod h4 da "Detalji o konferenciji" bude bliže */
+main.white-box h4 {
+  margin-bottom: 3px; /* dodaj ovo ako nemaš */
+}
+
+/* tabela u sekciji - ivice bele boje */
+.conference-details table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  border: 2px solid white; /* bela ivica oko tabele */
+}
+
+.conference-details th,
+.conference-details td {
+  border: 1px solid white; /* bele ivice između ćelija */
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.conference-details th {
+  color: #00796b;
+  width: 45%;
+}
+
+.conference-details td {
+  color: #333;
+}
+
+main.white-box h4 {
+  margin-bottom: 4px; /* još bliže nego ranije */
+}
+
+.conference-details {
+  background: white;
+  padding: 10px 15px 15px;
+  width: 500px;
+  margin: 5px auto 5px; /* smanjeno sa 10px na 5px – još bliže naslovu */
+  border-radius: 10px;
+}
+
+.conference-details {
+  margin-top: 5px !important;   /* bliže naslovu */
+  margin-bottom: 5px !important; /* manji razmak ispod */
+}
+
+/* 🔹 Smanjujemo razmake između sekcija i input polja */
+main.white-box input,
+main.white-box textarea,
+main.white-box select {
+  margin-top: 6px !important;
+  margin-bottom: 8px !important;
+}
+
+/* 🔹 Još malo podižemo ceo sadržaj unutar main box-a */
+main.white-box {
+  padding-top: 25px !important; /* bilo je 40px, sada bliže vrhu */
+}
+
+/* 🔹 Naslov bliže detaljima */
+main.white-box h4 {
+  margin-bottom: 3px !important;
+}
+
+.recenzija-textarea {
+  min-height: 100px !important;
+  height: 100px !important;
+  resize: vertical;
+}
+
+main.white-box input.naslov-rada {
+    margin-top: -10px !important;   /* podiže input */
+    margin-bottom: 4px !important;  /* manji razmak ispod */
+}
+
+/* Pomeri ceo sadržaj ispod naslova */
+main.white-box input.naslov-rada ~ * {
+    margin-top: 6px !important;     /* sve što je ispod */
+}
+
+/* Stil checkboxova za predaju radova, kao na register stranici */
+.predaja-oblasti .checkbox-wrapper {
+  display: flex;
+  flex-direction: row; /* label i checkboxovi u istom redu */
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.predaja-oblasti .form-label {
+  font-weight: bold;
+  margin-right: 10px;
+  white-space: nowrap; /* label ne prelazi u novi red */
+}
+
+.predaja-oblasti .checkbox-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.predaja-oblasti .checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.predaja-oblasti .checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 2px solid #00BFA6;
+  border-radius: 4px;
+  position: relative;
+  background-color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.predaja-oblasti .checkbox-group input[type="checkbox"]:checked {
+  background-color: #00BFA6;
+  border-color: #00BFA6;
+}
+
+.predaja-oblasti .checkbox-group input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Oblasti rada - checkboxovi */
+.oblasti-rada-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.oblasti-rada-wrapper .form-label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.oblasti-rada-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* razmak između checkboxova */
+  align-items: center;
+}
+
+.oblasti-rada-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.oblasti-rada-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 2px solid #00BFA6;
+  border-radius: 4px;
+  position: relative;
+  background-color: white;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.oblasti-rada-group input[type="checkbox"]:checked {
+  background-color: #00BFA6;
+  border-color: #00BFA6;
+}
+
+.oblasti-rada-group input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Dugme Dalje u predaji rada */
+.btn-step {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #00BFA6;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-step:hover {
+  background-color: #009E8A;
+  transform: scale(1.05);
+}
+
+.authors-table {
+  background: white;
+  padding: 10px 15px 15px;
+  width: 500px;
+  margin: 5px auto; 
+  border-radius: 10px;
+}
+
+.authors-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid white;
+  margin-top: 5px;
+}
+
+.authors-table th,
+.authors-table td {
+  border: 1px solid white;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.authors-table th {
+  color: #00796b;
+  font-weight: bold;
+}
+
+.authors-table td {
+  color: #333;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px; /* razmak ispod reda */
+    margin-top: 5px;     /* bliže tabeli */
+    align-items: center;
+}
+
+.input-row input.form-control {
+    flex: 1; /* input zauzima sav preostali prostor */
+}
+
+.input-row button {
+    background-color: #E67E22; /* narandžasta */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.input-row button:hover {
+    background-color: #D35400; /* tamnija narandžasta */
+    transform: scale(1.05);
+}
+
+.submit-buttons-row {
+  display: flex;
+  gap: 15px;
+  justify-content: center; /* ili flex-end ako želiš da budu desno */
+  margin-top: 15px;
+}
+
+.submit-buttons-row .btn-step {
+  background-color: #00BFA6; /* tirkizno */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-buttons-row .btn-step:hover {
+  background-color: #009E8A; /* tamnija tirkizna za hover */
+  transform: scale(1.05);
+}
+
+.submit-buttons-row .btn-outline-secondary {
+  border: 1px solid #6c757d;
+  color: #6c757d;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-buttons-row .btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: white;
+  transform: scale(1.05);
+}
+
+main.white-box.wide-box {
+   max-width: 1500px !important; /* Postavite maksimalnu širinu koju želite (npr. 1500px) */
+   width: 95vw; /* Možete koristiti i fiksnu širinu u vw */
+   align-items: stretch; /* Da se sadržaj unutar wide-box-a (pozivi-box) poravna na celu širinu main-a */
+}
+
+.pozivi-content {
+ /* Ovde idu stilovi za elemente unutar sekcije, ako je potrebno */
+ width: 100%; /* Da zauzme celu širinu roditelja */
+ text-align: left; /* Postavite poravnanje unutar široke sekcije */
+}
+
+/* Flex row za label i input/textarea */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    width: 100%; /* zauzima celu širinu white-box-a */
+}
+
+.input-row label.form-label {
+    width: 150px; /* opcionalno, fiksna širina za label, može i manje */
+    font-weight: bold;
+    text-align: left;
+}
+
+.input-row input.form-control,
+.input-row textarea.recenzija-textarea {
+    flex: 1; /* zauzima preostali prostor */
+    width: 100%; /* osigurava da textarea zauzima sav prostor */
+}
+
+/* Checkboxovi ostaju isti */
+.oblasti-rada-wrapper {
+    width: 100%; /* zauzima celu širinu */
+}
+.oblasti-rada-group label {
+    flex: 0 0 auto; /* da checkbox label ne raste */
+}
+
+.oblasti-rada-wrapper {
+    width: 100%; /* već zauzima celu širinu white-box-a */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centriranje checkbox grupe */
+    margin-bottom: 15px;
+}
+
+.oblasti-rada-wrapper .form-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    align-self: flex-start; /* label ostaje levo */
+}
+
+.oblasti-rada-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center; /* centriranje checkboxova */
+    align-items: center;
+}
+
+.oblasti-rada-wrapper {
+    width: 100%; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centriranje checkbox grupe */
+    margin-bottom: 15px;
+}
+
+.oblasti-rada-wrapper .form-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: center; /* centriranje naslova "Oblasti rada:" */
+    width: 100%; /* labela zauzima celu širinu wrappera */
+}
+
+.oblasti-rada-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center; /* centriranje checkboxova */
+    align-items: center;
+}
+
+.pozivi-content {
+    width: 100%; /* već zauzima celu širinu main-a */
+    max-width: 900px; /* možeš prilagoditi širinu tabele/sekcije */
+    margin: 0 auto; /* centriranje sekcije horizontalno */
+    text-align: center; /* centriranje naslova */
+}
+
+.pozivi-content table {
+    margin: 0 auto; /* centriranje same tabele unutar sekcije */
+}
+
+.pozivi-content table th {
+    text-align: center !important; /* forsira centriranje */
+    vertical-align: middle;
+}
+
+.pozivi-content table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+main.white-box.wide-box {
+    width: auto;              /* širina zavisi od sadržaja */
+    display: inline-block;    /* da se ne širi preko cele širine */
+    padding: 20px 30px;       /* unutrašnji razmak */
+    max-width: 95%;           /* da ne pređe ekranske granice */
+    align-items: center;      /* sadržaj centriran horizontalno */
+    margin: 90px auto 70px;   /* centriranje main box-a */
+}
+
+main.white-box.wide-box {
+    display: inline-block;   /* širina zavisi od sadržaja */
+    padding: 20px 30px;
+    max-width: 95%;
+    text-align: left;        /* sadržaj unutar box-a ostaje levo poravnat */
+    margin: 90px auto 70px;  /* centriranje box-a horizontalno */
+    vertical-align: top;
+}
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;  /* centriranje horizontalno */
+    align-items: flex-start;  /* odozgo počinje */
+}
+
+/* Centriranje cele sekcije Radovi za recenziju */
+.recenzije-section {
+    display: inline-block;
+    flex-direction: column;
+    align-items: center;  /* centriranje horiz. */
+    margin: 40px auto;    /* razmak odozgo i odozdo */
+    min-width: 800px;
+}
+
+/* White-box oko sekcije, širina malo veća od tabele */
+.recenzije-section table {
+    width: auto;             /* širina zavisi od sadržaja */
+    min-width: 600px;        /* minimalna širina */
+    text-align: center;      /* centriranje sadržaja */
+    border-collapse: collapse;
+}
+
+/* Centriranje naslova kolona */
+.recenzije-section table th {
+    text-align: center;
+    padding: 10px 15px;
+}
+
+/* Centriranje sadržaja ćelija */
+.recenzije-section table td {
+    text-align: center;
+    padding: 8px 12px;
+}
+
+/* Centriranje cele sekcije Radovi za recenziju */
+.recenzije-section {
+    display: flex;
+    justify-content: center; /* centriranje horizontalno */
+    margin: 40px auto;       /* razmak odozgo i odozdo */
+    width: 100%;             /* zauzima širinu roditelja */
+}
+
+/* White-box oko tabele recenzija */
+.recenzije-box {
+    background: rgba(255, 255, 255, 1); /* beli box samo oko tabele */
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    max-width: 900px;       /* širina table */
+    width: 100%;
+    text-align: center;
+}
+
+.recenzije-section {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+    width: 100%;
+}
+
+.recenzije-box {
+    background: white; /* samo ovaj box je beli */
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Stilovi za sekciju Recenzije (Radovi za recenziju) */
+/* Osnovna sekcija da zauzme punu širinu wide-boxa */
+.recenzije-section {
+    width: 100%; 
+    text-align: left; /* Poravnavanje sadržaja levo */
+}
+
+/* Tabela za Recenzije, koristi iste stilove kao .pozivi-table */
+.recenzije-table {
+    width: 100%;
+    margin-top: 15px;
+    border: 1px solid #ccc; /* Jaka ivica oko cele tabele */
+    border-radius: 8px;
+    overflow: hidden; /* Osigurava da ivica bude zaobljena */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center; 
+}
+
+.recenzije-table thead tr {
+    background-color: #00BFA6; /* Boja zaglavlja */
+    color: white;
+}
+
+.recenzije-table th,
+.recenzije-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    vertical-align: middle; /* Vertikalno centriranje sadržaja */
+    text-align: center; /* Centriranje teksta u ćelijama */
+}
+
+.recenzije-table td {
+    background-color: white;
+    color: #333;
+}
+
+.recenzije-table td a {
+    font-weight: bold; /* Malo podebljaj linkove (naslove radova) */
+}
+
+/* Osiguraj da box unutar sekcije Recenzije koristi punu širinu */
+.recenzije-box {
+    width: 100%;
+    text-align: left;
+}
+
+/* Prilagođavanje vertikalnog razmaka unutar širokog box-a */
+
+/* Targetiramo naslove H4 unutar širokog boxa */
+main.white-box.wide-box h4 {
+    /* Smanjujemo marginu iznad naslova da bi se sadržaj podigao */
+    margin-top: 5px !important; 
+    /* Dovoljan razmak ispod naslova da ga odvoji od tabele */
+    margin-bottom: 15px !important;
+}
+
+/* Osiguravamo da i sekcija Pozivi ima isti stil ako je potrebno */
+.pozivi-content h4 {
+     margin-top: 5px !important; 
+     margin-bottom: 15px !important;
+}
+
+/* Osiguravamo da sekcija Recenzije ima isti stil ako je potrebno */
+.recenzije-section h4 {
+     margin-top: 5px !important; 
+     margin-bottom: 15px !important;
+}
+
+/* Opšti stil za main.white-box je već definisan ovde:
+main.white-box {
+    margin: 90px auto 70px; 
+    padding: 25px 40px 35px; // <- Ključni gornji padding je 25px
+    ...
+} 
+Ako je 25px previše, možete ga smanjiti, ali pazite da to ne utiče na "Predaja radova".
+*/
+
+/* *OPCIONALNA EKSTREMNA PROMENA* */
+/* Ako želite još manje razmaka, možete smanjiti gornji padding
+   samo za široki box (što utiče i na pozive i na recenzije): */
+main.white-box.wide-box {
+    padding-top: 15px !important; /* Smanjeno sa 25px na 15px */
+}
+
+.recenzije-section,
+.pozivi-content {
+    background: transparent; /* ne praviti novi white-box */
+    margin: 0 auto;          /* centriranje samo horizontalno */
+    min-width: 0;            /* ne forsiraj min širinu */
+    padding: 0;              /* nema dodatnog unutrašnjeg prostora */
+    display: block;          /* inline-block menja layout */
+}
+
+.recenzije-section table,
+.pozivi-content table {
+    width: 100%;       /* zauzima max prostor sekcije */
+    margin: 0 auto;    /* centriranje tabele */
+}
+
+main.white-box.wide-box {
+    max-width: 95%;     /* zauzima skoro celu širinu */
+    margin: 90px auto 70px; /* centriranje main box-a */
+    padding: 25px 40px; /* unutrašnji razmak */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* sadržaj zauzima celu širinu */
+    text-align: left;     /* tekst levo */
+}
+
+.recenzije-section {
+  text-align: center
+}
+
+.btn-edit {
+  background-color: #9B59B6; /* ljubičasta */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-edit:hover {
+  background-color: #8E44AD; /* tamnija ljubičasta */
+  transform: scale(1.05);
+}
+
+/* Stil za vizuelno odvajanje sekcija (Koristite umesto standardnog <hr>) */
+.main-divider {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 191, 166, 0.75), rgba(0, 0, 0, 0));
+  width: 80%;
+  margin: 40px auto;
+}
+
+/* Stil za listu konferencija */
+.conference-list {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+  max-width: 500px; /* Ograničite širinu liste za bolju čitljivost */
+  margin: 15px auto;
+  text-align: left;
+}
+
+.conference-list li {
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.3s;
+}
+
+.conference-list li:hover {
+  background-color: #f7f7f7;
+}
+
+.conference-list a {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #00BFA6;
+  text-decoration: none;
+  display: block;
+}
+
+/* Stil za elemente forme */
+.form-group-block {
+    width: 100%;
+    max-width: 550px; /* Definiše maksimalnu širinu formulara */
+    margin: 0 auto;
+}
+
+/* Osigurava da input-row stilovi rade za ovu formu */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.input-row label.form-label {
+    width: 200px; /* Fiksna širina za labelu za ravnomerno poravnanje */
+    font-weight: bold;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.input-row input.form-control,
+.input-row select.form-select,
+.input-row textarea.recenzija-textarea {
+    flex: 1; 
+}
+
+.nova-konferencija-section {
+    display: flex;
+    flex-direction: column; /* elementi odozdo nadole */
+    justify-content: center; /* vertikalno centrirano */
+    align-items: center; /* horizontalno centrirano */
+    width: 100%; /* zauzima celu širinu white-box-a */
+    max-width: 600px; /* ili koliko želiš za širinu forme */
+    margin: 0 auto; /* centriranje horizontalno ako je potrebna */
+    text-align: center; /* centriranje teksta i naslova */
+}
+
+.nova-konferencija-section .form-group-block {
+    width: 100%; /* forma zauzima punu širinu sekcije */
+}
+
+.btn-orange {
+    background-color: #E67E22; /* narandžasta */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-orange:hover {
+    background-color: #D35400; /* tamnija narandžasta */
+    transform: scale(1.05);
+}
+
+.custom-select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.custom-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-select:focus {
+  outline: none;
+  border-color: #E67E22;
+}
+
+/* Ovo je trik da izgleda kao senka kad se spusti dropdown */
+.custom-select option {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* senka na opcijama */
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Centriranje sadržaja unutar white-box za sekciju novaOblast */
+.white-box .nova-oblast-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* horizontalno centrirano */
+    justify-content: flex-start; /* može i center ako želiš vertikalno centrirano */
+    gap: 15px; /* razmak između elemenata */
+    max-width: 900px; /* širina forme */
+    margin: 0 auto; /* centrirano u parent */
+    padding: 20px 30px;
+    box-sizing: border-box;
+}
+
+.white-box .nova-oblast-section .input-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.white-box .nova-oblast-section .form-label {
+    margin-bottom: 0px;
+    font-weight: 500;
+}
+
+/* Stilovi specifični za sekciju 'Nova Oblast' */
+/* Stilovi specifični za sekciju 'Nova Oblast' */
+.nova-oblast-section {
+    display: flex;
+    flex-direction: column; /* Postavljamo u kolonu da bi se lakše kontrolisali vertikalni razmaci */
+    align-items: center; /* Centriranje celog sadržaja horizontalno */
+    
+    /* Zadržavamo originalne stilove za izgled boxa */
+    padding: 15px 20px 10px; /* Smanjio sam gornji i donji padding (sa 20px 0 na 15px 20px 10px) */
+    max-width: 500px; 
+    width: 100%;
+    background: white; 
+    border-radius: 10px;
+    text-align: center; 
+}
+
+/* Smanjenje razmaka ispod naslova H3 */
+.nova-oblast-section h3 {
+    margin-bottom: 0px; /* Smanjeno, npr. na 10px */
+}
+
+/* Prilagođavanje input-row-a za centriranje unutar kontejnera */
+/* Uklanjamo auto marginu koja je stvarala veliki razmak */
+.nova-oblast-section .centered-input { /* sada ciljamo direktno .nova-oblast-section */
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 3px;
+    margin: 0px 0; /* Smanjio sam vertikalnu marginu sa 20px auto na 8px 0 */
+    width: 100%; /* Da dozvoli inputu i labeli da zauzmu prostor */
+}
+
+/* Fiksna širina labele */
+.nova-oblast-section .oblast-label {
+    width: 120px; 
+    min-width: 120px;
+    font-weight: bold;
+    text-align: right;
+    margin-right: 0px;
+}
+
+/* Input zauzima sav preostali prostor unutar svog reda */
+.nova-oblast-section .form-control {
+    flex-grow: 1;
+    max-width: 250px; 
+}
+
+/* Smanjenje razmaka pre i posle dugmeta */
+.nova-oblast-section .submit-buttons-row {
+    margin-top: 0px; /* Smanjio sam gornju marginu sa 15px */
+    margin-bottom: 0px;
+}
+
+/* Error poruka centrirana i razmak smanjen */
+.nova-oblast-section .error-message {
+    justify-content: center;
+    margin-top: 0px; 
+    margin-bottom: 0; /* Uklanjanje donje margine */
+}
+
+/* Stilovi specifični za sekciju 'Nova Oblast' */
+.nova-oblast-section {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    
+    /* Smanjujem padding da bi bio što kompaktniji */
+    padding: 0px 0px 0px; /* Smanjeno na minimalno */
+    max-width: 500px; 
+    width: 100%;
+    background: white; 
+    border-radius: 10px;
+    text-align: center; 
+}
+
+/* Smanjenje razmaka ispod naslova H3 */
+.nova-oblast-section h3 {
+    margin-bottom: 0px; /* Mora postojati minimalan razmak da ne dodiruje input */
+}
+
+/* Prilagođavanje input-row-a za centriranje unutar kontejnera */
+.nova-oblast-section .centered-input {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    gap: 0px; /* <--- PROMENA: Razmak između labele i inputa postavljen na nulu */
+    margin: 0px 0; /* Smanjena vertikalna margina */
+    width: 100%; 
+}
+
+/* Fiksna širina labele */
+.nova-oblast-section .oblast-label {
+    width: 120px; 
+    min-width: 120px;
+    font-weight: bold;
+    text-align: right;
+    margin-right: 0px; /* Ostaje na nuli */
+}
+
+/* Input zauzima sav preostali prostor unutar svog reda */
+.nova-oblast-section .form-control {
+    flex-grow: 1;
+    max-width: 250px; 
+}
+
+/* Smanjenje razmaka pre i posle dugmeta */
+.nova-oblast-section .submit-buttons-row {
+    margin-top: 0px; /* Smanjeno na minimum */
+    margin-bottom: 0px;
+}
+
+/* Error poruka centrirana i razmak smanjen */
+.nova-oblast-section .error-message {
+    justify-content: center;
+    margin-top: 0px; /* Minimalan razmak iznad poruke */
+    margin-bottom: 0; 
+}
+
+/* Prilagođavamo padding same sekcije na minimum */
+.nova-oblast-section {
+    padding: 0px !important; /* UKLANJA padding unutar sekcije */
+    width: 100%;
+}
+
+/* 1. UKLANJANJE RAZMAKA ISPOD NASLOVA H3 */
+/* Povećavamo specifičnost da nadjačamo globalni main.white-box h3 */
+main.white-box .nova-oblast-section h3 {
+    margin-bottom: 5px !important; /* Ostavljamo 5px da se ne slepi sa inputom */
+    margin-top: 5px !important;
+}
+
+/* 2. UKLANJANJE RAZMAKA OKO INPUT REDA */
+.nova-oblast-section .centered-input { 
+    gap: 0px; 
+    /* Dovoljno 5px vertikalnog razmaka, možete i 0 ako baš želite da se zalepe */
+    margin: 5px 0px 5px 0px !important; 
+    width: 100%; 
+}
+
+/* 3. UKLANJANJE RAZMAKA OKO DUGMETA */
+.nova-oblast-section .submit-buttons-row {
+    margin-top: 5px !important; /* 5px razmaka iznad dugmeta */
+    margin-bottom: 5px !important; /* 5px razmaka ispod dugmeta */
+}
+
+/* 4. UKLANJANJE MARGINE SA ERROR PORUKE */
+.nova-oblast-section .error-message {
+    /* error-message ima mt-2 u HTML-u. Moramo to nadjačati. */
+    margin-top: 5px !important; 
+    margin-bottom: 5px !important;
+}
+
+.simple-table th,
+.simple-table td {
+    /* Održava postojeće stilove (padding, border, vertical-align) */
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    vertical-align: middle; 
+    
+    /* 🚀 KLJUČNO ZA CENTRIRANJE SADRŽAJA */
+    text-align: center !important; 
+}
+
+/* Centriranje i stilizacija sekcije "Pregled svih konferencija" */
+.sve-konferencije-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centriranje naslova i tabele horizontalno */
+    text-align: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* Kontejner tabele - za centriranje same tabele */
+.conference-table-wrapper {
+    width: 100%;
+    max-width: 400px; /* Ograničite širinu tabele za bolju čitljivost */
+    margin: 15px auto; /* Razmak iznad/ispod i centriranje */
+}
+
+/* Stilizacija tabele */
+.simple-conference-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Stilizacija ćelija (redova) */
+.simple-conference-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee; /* Linija ispod svakog reda */
+    text-align: center; /* Centriranje linka u ćeliji */
+    transition: background-color 0.3s;
+}
+
+.simple-conference-table tr:last-child td {
+    border-bottom: none; /* Uklanjanje donje linije za poslednji red */
+}
+
+.simple-conference-table tr:hover td {
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+/* Stilizacija linkova (naziva konferencija) */
+.simple-conference-table a {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #00BFA6;
+    text-decoration: none;
+    display: block;
+}
+
+.simple-conference-table a:hover {
+    text-decoration: underline;
+}
+
+/* Kontejner tabele - za centriranje same tabele */
+.conference-table-wrapper {
+    width: 100%;
+    max-width: 400px; 
+    margin: 15px auto; 
+    /* Dodajemo border za vizuelno uokvirivanje */
+    border: 1px solid white; 
+    border-radius: 5px; /* Opciono: blago zaobljene ivice */
+    overflow: hidden; /* Osigurava da se border-radius primeni */
+}
+
+/* Stilizacija tabele */
+.simple-conference-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Stilizacija ćelija (redova) */
+.simple-conference-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee; 
+    text-align: center; 
+    transition: background-color 0.3s;
+}
+
+.simple-conference-table tr:last-child td {
+    border-bottom: none; 
+}
+
+.simple-conference-table tr:hover td {
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+/* 🚀 NOVI STILOVI ZA LINKOVE: CRNA BOJA I PODVUČENO */
+.simple-conference-table a {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: black; /* <-- PROMENJENO: Crna boja teksta */
+    text-decoration: underline; /* <-- PROMENJENO: Tekst je podvučen */
+    display: block;
+}
+
+/* Uklanjamo duplirano podvlačenje na hoveru (jer je već podvučeno) */
+.simple-conference-table a:hover {
+    text-decoration: none; /* Opciono: Možete ukloniti podvlačenje na hoveru da bi se vizuelno istaklo */
+    color: #333; /* Blago tamnija boja na hoveru */
+}
+
+/* --- Kontejner i Centriranje --- */
+
+.sve-konferencije-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centriranje celog sadržaja (H3 i tabele) */
+    text-align: center;
+    width: 100%;
+}
+
+.conference-table-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto;
+    /* 1. BELI BORDER OKO CELE TABELE */
+    border: 1px solid white !important; /* Koristimo !important za garanciju bele ivice */
+    border-radius: 5px; 
+    overflow: hidden; 
+}
+
+/* --- Stilovi Tabele i Ćelija --- */
+
+.simple-conference-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Postavljanje bele ivice između redova i centriranje */
+.simple-conference-table td {
+    padding: 10px 15px;
+    /* BELI BORDER IZMEĐU REDOVA (ako želite) */
+    border-bottom: 1px solid white !important; 
+    text-align: center !important; /* Centriranje sadržaja unutar ćelije */
+    transition: background-color 0.3s;
+}
+
+.simple-conference-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* --- Stilovi Linkova (Naziv Konferencije) --- */
+
+.simple-conference-table a {
+    font-weight: bold;
+    font-size: 1.1em;
+    /* 2. CRNA BOJA TEKSTA */
+    color: black !important; /* Garantujemo crnu boju */
+    /* 3. PODVUČEN TEKST */
+    text-decoration: underline !important; /* Garantujemo podvlačenje */
+    display: block;
+}
+
+/* Podešavanje hover efekta (da bude blago istaknut) */
+.simple-conference-table tr:hover td {
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+/* Uklanjamo promenu stila na hover linku da bi ostalo crno i podvučeno */
+.simple-conference-table a:hover {
+    color: #333 !important; /* Blaga promena boje pri prelasku mišem */
+    text-decoration: underline !important; /* Ostavite podvučeno i na hoveru */
+}
+
+/* Kontejner tabele - uklanjamo spoljni beli border */
+.conference-table-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto;
+    border: none !important; /* UKLONJENO: Spoljni border */
+    border-radius: 0;
+    overflow: visible; 
+}
+
+/* Stilizacija tabele (osnovna) */
+.simple-conference-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none; /* UKLONJENO: Border na samoj tabeli */
+}
+
+/* Stilizacija ćelija (redova) */
+.simple-conference-table td {
+    padding: 10px 15px;
+    /* 🚀 KLJUČNA PROMENA: Linija samo na DNU ĆELIJE, i to BELA */
+    border-bottom: 1px solid white !important; 
+    
+    text-align: center !important; 
+    transition: background-color 0.3s;
+}
+
+/* 🚀 KLJUČNA PROMENA: Uklanjamo donju liniju za POSLEDNJI red */
+.simple-conference-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Opciono, ako se primenjuje na svim TD-ovima, treba nam da uklonimo i TOP border.
+   Pošto koristimo border-bottom, nije neophodno, ali je sigurnije: */
+.simple-conference-table tr:first-child td {
+     border-top: none !important; /* Osiguravamo da nema linije iznad prvog reda */
+}
+
+
+/* Stilovi Linkova (Crna boja i podvučeno) */
+.simple-conference-table a {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: black !important; 
+    text-decoration: underline !important; 
+    display: block;
+}
+
+/* Hover efekti */
+.simple-conference-table tr:hover td {
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+.simple-conference-table a:hover {
+    color: #333 !important; 
+    text-decoration: underline !important; 
+}
+
+/* --- Kontejner i Tabela: UKLANJANJE SPOLJNIH LINIJA --- */
+
+/* 1. Uklanjamo spoljni border sa wrapper-a */
+.conference-table-wrapper {
+    /* ... (ostali stilovi) */
+    border: none !important; 
+    overflow: hidden; 
+}
+
+/* 2. Uklanjamo border sa same tabele */
+.simple-conference-table {
+    /* ... (ostali stilovi) */
+    border: none !important; 
+}
+
+/* --- Redovi i Ćelije: POSTAVLJANJE UNUTRAŠNJIH LINIJA --- */
+
+.simple-conference-table td {
+    padding: 10px 15px;
+    
+    /* 🚀 KLJUČNO: Linija samo na DNU ĆELIJE, i to BELA */
+    border-bottom: 1px solid white !important; 
+    
+    /* Osiguravamo da nema linija na vrhu (ako postoje nasleđene) */
+    border-top: none !important; 
+    border-left: none !important;
+    border-right: none !important;
+
+    text-align: center !important; 
+    transition: background-color 0.3s;
+}
+
+/* 3. Uklanjamo donju liniju za POSLEDNJI red */
+.simple-conference-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* --- Stilovi Linkova (Crna boja i podvučeno ostaju isti) --- */
+.simple-conference-table a {
+    color: black !important; 
+    text-decoration: underline !important; 
+    /* ... (ostali stilovi za a) */
+}
+
+/* --- Redovi i Ćelije: POSTAVLJANJE VIDLJIVE POZADINE I LINIJA --- */
+
+.simple-conference-table td {
+    padding: 10px 15px;
+    
+    /* 🚀 KLJUČNO: Dodajemo blagu pozadinu da bi se BORDER video */
+    background-color: #fcfcfc !important; /* Skoro bela, ali dovoljno da istakne belu liniju */
+    
+    /* Linija samo na DNU ĆELIJE, i to BELA */
+    border-bottom: 1px solid white !important; 
+    
+    /* Uklanjamo ostale bordere */
+    border-top: none !important; 
+    border-left: none !important;
+    border-right: none !important;
+
+    text-align: center !important; 
+    transition: background-color 0.3s;
+}
+
+/* Uklanjamo donju liniju za POSLEDNJI red */
+.simple-conference-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Opciono: Pojačavamo hover da bude vidljiviji */
+.simple-conference-table tr:hover td {
+    background-color: #f0f0f0 !important;
+    cursor: pointer;
+}
+
+/* --- Kontejner i Tabela: Uklanjanje spoljnih linija --- */
+
+.conference-table-wrapper {
+    border: none !important; 
+    overflow: hidden; 
+}
+
+.simple-conference-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none !important; 
+}
+
+/* --- Redovi i Ćelije: Postavljanje vidljive pozadine i BELIH linija --- */
+
+.simple-conference-table tr {
+    /* Cela pozadina reda je BLAGO SIVA, što čini belu liniju vidljivom */
+    background-color: #f7f7f7 !important; 
+}
+
+.simple-conference-table td {
+    padding: 10px 15px;
+    
+    /* Postavljamo da i ćelija ima istu pozadinu */
+    background-color: white !important;
+    
+    /* 🚀 KLJUČNO: Linija na dnu ćelije, i to BELA */
+    border-bottom: 1px solid darkgrey !important; 
+    
+    /* Uklanjamo sve ostale bordere */
+    border: none;
+    border-bottom: 1px solid darkgrey !important; 
+
+    text-align: center !important; 
+    transition: background-color 0.3s;
+}
+
+/* Uklanjamo donju liniju za POSLEDNJI red */
+.simple-conference-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* --- Stilovi Linkova --- */
+
+.simple-conference-table a {
+    color: black !important; 
+    text-decoration: underline !important; 
+    font-weight: bold;
+    font-size: 1.1em;
+    display: block;
+}
+
+/* Hover efekat */
+.simple-conference-table tr:hover td {
+    background-color: #eeeeee !important; /* Pozadina postaje malo tamnija na hover */
+    cursor: pointer;
+}

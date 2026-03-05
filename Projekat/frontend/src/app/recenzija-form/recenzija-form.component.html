@@ -1,0 +1,118 @@
+<div class="page-wrapper d-flex justify-content-center align-items-center py-5">
+  <div class="background-blur"></div>
+
+  <div class="white-box recenzija-box" id="pdf-content">
+    <h2 class="text-center mb-4">Recenzentski formular</h2>
+
+    <div class="rad-info mb-4">
+      <p><strong>Naslov rada:</strong> {{ recenzija.rad?.naslov }}</p>
+      <p><strong>Oblast rada:</strong> {{ recenzija.rad?.oblast }}</p>
+    </div>
+
+    <p class="info-text">
+      • U sekcijama I do III u odgovarajuća polja uneti jednu od vrednosti iz ponuđenog opsega.<br>
+      • Maksimalan broj poena: 100 (40 za naučno-stručni nivo, 30 tehnički, 30 opšti kvalitet).<br>
+      • Ocene za originalnost i ranije objavljivanje unosite prema svom saznanju.
+    </p>
+
+    <hr>
+
+    <section>
+      <h3>I. Naučno-stručni nivo</h3>
+      <div class="form-group">
+        <label>Relevantnost za konferenciju/sekciju</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['relevantnost']" />
+      </div>
+      <div class="form-group">
+        <label>Originalnost teme</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['originalnost']" />
+      </div>
+      <div class="form-group">
+        <label>Primenljivost rezultata rada</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['primenljivost']" />
+      </div>
+      <div class="form-group">
+        <label>Naučni doprinos rada</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['doprinos']" />
+      </div>
+      <div class="form-group">
+        <label>Autor već publikovao isti rad</label>
+        <input type="number" [min]="-20" [max]="0" [(ngModel)]="recenzija.ocene['vecPublikovao']" />
+      </div>
+    </section>
+
+    <section>
+      <h3>II. Tehnički nivo</h3>
+      <div class="form-group">
+        <label>Konciznost i jasnoća izražavanja</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['konciznost']" />
+      </div>
+      <div class="form-group">
+        <label>Formatiranje, kvalitet ilustracija i tabela</label>
+        <input type="number" [min]="0" [max]="10" [(ngModel)]="recenzija.ocene['formatiranje']" />
+      </div>
+      <div class="form-group">
+        <label>Kvalitet referenci</label>
+        <input type="number" [min]="0" [max]="5" [(ngModel)]="recenzija.ocene['reference']" />
+      </div>
+      <div class="form-group">
+        <label>Naslov odgovara sadržaju rada</label>
+        <input type="number" [min]="0" [max]="5" [(ngModel)]="recenzija.ocene['naslovOdgovara']" />
+      </div>
+    </section>
+
+    <section>
+      <h3>III. Opšta ocena kvaliteta rada</h3>
+      <input type="number" min="0" max="30" [(ngModel)]="recenzija.ocene.opstaOcena" />
+    </section>
+
+    <section>
+    <h3>V. Preporuke koordinatoru</h3>
+    <div class="checkbox-wrapper">
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="recenzija.preporuke.bezIzmena" />
+          Prihvatiti bez ikakvih izmena
+        </label>
+        <label>
+          <input type="checkbox" [(ngModel)]="recenzija.preporuke.tehnickeIzmene" />
+          Prihvatiti uz sitnije izmene tehničke prirode (obavezan komentar)
+        </label>
+        <label>
+          <input type="checkbox" [(ngModel)]="recenzija.preporuke.naucnoStrucneIzmene" />
+          Prihvatiti uz sitnije izmene naučno-stručne prirode (obavezan komentar)
+        </label>
+        <label>
+          <input type="checkbox" [(ngModel)]="recenzija.preporuke.sustinskeIzmene" />
+          Prihvatiti samo ukoliko se učine suštinske izmene (obavezan komentar)
+        </label>
+        <label>
+          <input type="checkbox" [(ngModel)]="recenzija.preporuke.odbijaSe" />
+          Rad se bezuslovno odbija (obavezan komentar)
+        </label>
+      </div>
+    </div>
+  </section>
+
+    <section>
+      <h3>Komentari recenzenta za autore</h3>
+      <textarea placeholder="1. Primedbe tehničke prirode" [(ngModel)]="recenzija.komentari.primedbeTehnickePrirode"></textarea>
+      <textarea placeholder="2. Sitnije primedbe naučno-stručne prirode" [(ngModel)]="recenzija.komentari.strucnePrimedbe"></textarea>
+      <textarea placeholder="3. Suštinske primedbe (uslov prihvatanja rada)" [(ngModel)]="recenzija.komentari.sustinskePrimedbe"></textarea>
+      <textarea placeholder="4. Opšti komentari" [(ngModel)]="recenzija.komentari.opstiKomentar"></textarea>
+    </section>
+
+    <div class="buttons mt-4">
+      <!-- <button class="btn-draft" (click)="sacuvaj()" [disabled]="recenzija.status == 'poslato koordinatoru'">Sačuvaj draft</button>
+      <button class="btn-pdf" (click)="exportPdf()">Preuzmi PDF</button>-->
+      <button (click)="posalji()" [disabled]="recenzija.status == 'poslato koordinatoru'">Pošalji recenziju</button> 
+    </div>
+
+    @if (message != "") {
+      <div class="error-message mt-2">
+        <img src="assets/icons/warning.png" width="18" height="18">
+        {{message}}
+      </div>
+    }
+  </div>
+</div>

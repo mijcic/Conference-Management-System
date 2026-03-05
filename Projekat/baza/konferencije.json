@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "6914edfe20948efb91e738ed"
+  },
+  "id": 1,
+  "naziv": "Konferencija o informacionim tehnologijama i inovacijama",
+  "mesto": "Beograd",
+  "vreme_odrzavanja_od": {
+    "$date": "2025-05-20T07:00:00.000Z"
+  },
+  "vreme_odrzavanja_do": {
+    "$date": "2025-05-22T16:00:00.000Z"
+  },
+  "pocetak_prijave": {
+    "$date": "2025-02-01T07:00:00.000Z"
+  },
+  "zavrsetak_prijave": {
+    "$date": "2025-04-15T16:00:00.000Z"
+  },
+  "oblast": "racunarstvo",
+  "ogranicenje_broj_radova": 3,
+  "recenzenti": "miaamarjanovicc@gmail.com, masamarjanovic@gmail.com",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "id": 2,
+  "naziv": "Međunarodna konferencija o elektrotehnici i računarstvu",
+  "mesto": "Nis",
+  "vreme_odrzavanja_od": {
+    "$date": "2025-11-15T07:00:00.000Z"
+  },
+  "vreme_odrzavanja_do": {
+    "$date": "2025-11-18T18:00:00.000Z"
+  },
+  "pocetak_prijave": {
+    "$date": "2025-09-01T06:00:00.000Z"
+  },
+  "zavrsetak_prijave": {
+    "$date": "2025-11-14T14:00:00.000Z"
+  },
+  "oblast": "elektrotehnika,racunarstvo,telekomunikacije",
+  "ogranicenje_broj_radova": 4,
+  "recenzenti": "masamarjanovic@gmail.com,dragicaamarjanovicc@gmail.com,vhrvacanin7@gmail.com, ivanmladenovic7@gmail.com",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "id": 3,
+  "naziv": "Srpska konferencija o elektrotehnici, računarstvu i telekomunikacijama (SERT 2025)",
+  "mesto": "Beograd",
+  "vreme_odrzavanja_od": {
+    "$date": "2025-11-18T13:00:00.000Z"
+  },
+  "vreme_odrzavanja_do": {
+    "$date": "2025-11-24T16:00:00.000Z"
+  },
+  "pocetak_prijave": {
+    "$date": "2025-03-15T07:00:00.000Z"
+  },
+  "zavrsetak_prijave": {
+    "$date": "2025-11-17T18:00:00.000Z"
+  },
+  "oblast": "racunarstvo,elektrotehnika,telekomunikacije",
+  "ogranicenje_broj_radova": 4,
+  "recenzenti": "miaamarjanovicc@gmail.com,masamarjanovic@gmail.com, dragicaamarjanovicc@gmail.com",
+  "__v": 0
+}]

@@ -1,0 +1,423 @@
+<div class="page-wrapper">
+
+  <div class="background-blur"></div>
+
+  <!-- Header -->
+  <header class="white-header">
+    <nav>
+      <a class="nav-link" [class.active]="activeSection == 'info'" (click)="setActiveSection('info')">Informacije</a>
+      @if (ulogovan.tip.includes('autor')) {
+        <a class="nav-link" [class.active]="activeSection == 'predajaRada'" (click)="setActiveSection('predajaRada')">Predaja radova</a>
+      }
+      @if (ulogovan.tip.includes('recenzent')) {
+        <a class="nav-link" [class.active]="activeSection == 'pozivi'" (click)="setActiveSection('pozivi')">Pozivi za konferenciju</a>
+        <a class="nav-link" [class.active]="activeSection == 'recenzije'" (click)="setActiveSection('recenzije')">Radovi za recenziju</a>
+      }
+      <a class="nav-link" href="/forgottenPassword">Posalji lozinku</a>
+      <a class="nav-link" href="/changePassword">Promeni lozinku</a>
+      <a class="nav-link" (click)="odjaviSe()">Odjavi se</a>
+    </nav>
+  </header>
+
+  @if (activeSection != null && activeSection != '') {
+  <!-- Glavni sadržaj -->
+    <main class="white-box" [class.wide-box]="activeSection == 'pozivi' || activeSection == 'recenzije' || activeSection == 'info'">
+        @if (activeSection == 'info') { 
+            <div class="tabs">
+        <span 
+            class="tab" 
+            [ngClass]="{'selected-tab': selectedView === 'konferencije'}" 
+            (click)="selectedView = 'konferencije'">
+            Sve konferencije
+        </span>
+        <span 
+            class="tab" 
+            [ngClass]="{'selected-tab': selectedView === 'radovi'}" 
+            (click)="selectedView = 'radovi'">
+            Svi radovi
+        </span>
+        </div>
+
+        @if (selectedView == 'konferencije') {
+        <!-- Tabela konferencija -->
+        @if (sveKonferencije.length > 0) {
+            <section class="conference-table-section">
+            <table class="conference-table">
+                <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Mesto</th>
+                    <th>Vreme održavanja</th>
+                    <th>Period prijava</th>
+                    <th>Oblast</th>
+                    <th>Maksimalan broj radova</th>
+                </tr>
+                </thead>
+                <tbody>
+                @for (konf of sveKonferencije; track konf.id) {
+                    <tr [ngClass]="statusKonferencije(konf)">
+                    <td>{{ konf.naziv }}</td>
+                    <td>{{ konf.mesto }}</td>
+                    <td>
+                        {{ konf.vreme_odrzavanja_od | date:'dd.MM.yyyy. HH:mm' }} -
+                        {{ konf.vreme_odrzavanja_do | date:'dd.MM.yyyy. HH:mm' }}
+                    </td>
+                    <td>
+                        {{ konf.pocetak_prijave | date:'dd.MM.yyyy. HH:mm' }} -
+                        {{ konf.zavrsetak_prijave | date:'dd.MM.yyyy. HH:mm' }}
+                    </td>
+                    <td>{{ konf.oblast }}</td>
+                    <td>{{ konf.ogranicenje_broj_radova }}</td>
+                </tr>
+                }
+                </tbody>
+            </table>
+            </section>
+        }
+        @else {
+            <ng-template #nemaKonferencija>
+            <p>Nema dostupnih konferencija.</p>
+            </ng-template>
+        }
+        }
+
+        @if (selectedView == 'radovi') {
+        <section class="search-section">
+        <form (submit)="pretraziRadove($event)">
+            <input type="text" placeholder="Naslov rada" [(ngModel)]="filter.naslov" name="naslov">
+            <input type="text" placeholder="Oblast" [(ngModel)]="filter.oblast" name="oblast">
+            <input type="text" placeholder="Autor" [(ngModel)]="filter.autor" name="autor">
+            <button type="submit">Pretraži</button>
+        </form>
+        </section>
+        
+        @if (sviRadovi.length > 0) {
+            <section class="conference-table-section">
+            <table class="conference-table">
+                <thead>
+                <tr>
+                    <th>Naslov rada</th>
+                    <th>Autori</th>
+                    <th>Kljucne reci</th>
+                    <th>Apstrakt</th>
+                </tr>
+                </thead>
+                <tbody>
+                @for (rad of sviRadovi; track rad.id) {
+                    <tr>
+                    <td>{{ rad.naslov }}</td>
+                    <td>
+                        <div class="autor-lista-wrapper"> 
+                        @for (autor of rad.svi_autori.split(','); track autor) {
+                            <div class="autor-ime">{{ autor.trim() }}</div>
+                        }
+                        </div>
+                    </td>
+                    <td>{{ rad.kljucne_reci }}</td>
+                    <td>{{ rad.apstrakt }}</td>
+                </tr>
+                }
+                </tbody>
+            </table>
+            </section>
+        }
+        @else {
+            <ng-template #nemaKonferencija>
+            <p>Nema dostupnih radova.</p>
+            </ng-template>
+        }
+        }
+        }
+
+        <!-- Predaja radova -->
+        @if (activeSection == 'predajaRada') {
+        <h3>Predaja radova</h3>
+
+        @if (konferencija.id != 0) {
+
+            <!-- Novi rad -->
+            @if (postojeciRad == null) {
+
+            <!-- Step 1: Osnovne informacije -->
+            @if (step == 1) {
+                <h4 style="color: black;">Osnovne informacije</h4>
+                <div class="conference-details">
+                    <h5>Detalji o konferenciji za koju predajete rad</h5>
+                    <table>
+                        <tr>
+                        <th>Naziv:</th>
+                        <td>{{ konferencija.naziv }}</td>
+                        </tr>
+                        <tr>
+                        <th>Početak prijava:</th>
+                        <td>{{ konferencija.pocetak_prijave | date:'dd.MM.yyyy. HH:mm' }}</td>
+                        </tr>
+                        <tr>
+                        <th>Kraj prijava:</th>
+                        <td>{{ konferencija.zavrsetak_prijave | date:'dd.MM.yyyy. HH:mm' }}</td>
+                        </tr>
+                        <tr>
+                        <th>Trajanje konferencije:</th>
+                        <td>{{ konferencija.vreme_odrzavanja_od | date:'dd.MM.yyyy. HH:mm' }} - {{ konferencija.vreme_odrzavanja_do | date:'dd.MM.yyyy. HH:mm' }}</td>
+                        </tr>
+                    </table>
+                </div>
+                <input [(ngModel)]="rad.naslov" placeholder="Naslov rada" class="form-control mb-2 naslov-rada">
+                <textarea [(ngModel)]="rad.kljucne_reci" placeholder="Ključne reči" class="recenzija-textarea"></textarea>
+
+                <div class="oblasti-rada-wrapper">
+                <label class="form-label">Oblasti rada:</label>
+                <div class="oblasti-rada-group">
+                    @for (oblast of konferencija.oblast.split(','); track oblast) {
+                    <label>
+                        <input type="checkbox"
+                            [value]="oblast"
+                            (change)="onOblastChange($event)"
+                            [checked]="rad.oblast.split(',').includes(oblast)">
+                        {{ oblast }}
+                    </label>
+                    }
+                </div>
+                </div>
+
+                <textarea [(ngModel)]="rad.apstrakt" placeholder="Apstrakt" class="recenzija-textarea"></textarea>
+                <button class="btn btn-primary btn-step" (click)="goToStep2()">Dalje</button>
+
+                @if (message != "") {
+                    <div class="error-message mt-2">
+                        <img src="assets/icons/warning.png" width="18" height="18">
+                        {{ message }}
+                    </div>
+                }
+            }
+
+            <!-- Step 2: Dodavanje autora i fajla -->
+            @else if (step == 2) {
+                <h4 style="color: black;">Dodaj autora u listu</h4>
+                <div class="authors-table">
+                    <table>
+                        <tr>
+                            <th>Autori</th>
+                            <td>{{ rad.svi_autori }}</td>
+                        </tr>
+                        <tr>
+                            <th>Autori za korespodenciju</th>
+                            <td>{{ rad.autori_za_korespodenciju }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- <div class="mb-2">
+                <input type="text" [(ngModel)]="autor" placeholder="Ime autora" class="form-control mb-1">
+                <button class="btn btn-secondary mb-2" (click)="dodajAutora()">Dodaj autora</button>
+                </div>
+
+                <div class="mb-2">
+                <input type="text" [(ngModel)]="autorKorespodencija" placeholder="Autor za korespodenciju" class="form-control mb-1">
+                <button class="btn btn-secondary mb-2" (click)="dodajAutoraZaKorespodenciju()">Dodaj autora za korespodenciju</button>
+                </div> -->
+
+                <div class="input-row">
+                <input type="text" [(ngModel)]="autor" placeholder="E-mail autora" class="form-control">
+                <button (click)="dodajAutora()">Dodaj autora</button>
+                </div>
+
+                <!-- Input za autora za korespodenciju -->
+                <div class="input-row">
+                <input type="text" [(ngModel)]="autorKorespodencija" placeholder="Autor za korespodenciju" class="form-control">
+                <button (click)="dodajAutoraZaKorespodenciju()">Dodaj autora za korespodenciju</button>
+                </div>
+
+                <h4 style="color: black;">Prilog rada (PDF)</h4>
+                <input type="file" (change)="onFileSelected($event)" class="form-control mb-2">
+
+                <div class="submit-buttons-row">
+                <button class="btn-outline-secondary" (click)="step = 1">Nazad</button>
+                <button class="btn-step" (click)="posaljiRad()">Predaj rad</button>
+                </div>
+
+                @if (message != "") {
+                    <div class="text-danger mt-2">{{ message }}</div>
+                }
+            }
+        }
+
+            <!-- Izmena postojećeg rada -->
+            @else {
+                <h4 style="color: black;">Izmena postojeceg rada</h4>
+                <div class="input-row">
+                <label class="form-label">Naslov rada:</label>
+                <input [(ngModel)]="postojeciRad.naslov" placeholder="Naslov rada" class="form-control">
+                </div>
+
+                <div class="input-row">
+                <label class="form-label">Ključne reči:</label>
+                <textarea [(ngModel)]="postojeciRad.kljucne_reci" placeholder="Ključne reči" class="recenzija-textarea"></textarea>
+                </div>
+
+                <div class="oblasti-rada-wrapper">
+                <label class="form-label">Oblasti rada:</label>
+                <div class="oblasti-rada-group">
+                    @for (oblast of konferencija.oblast.split(','); track oblast) {
+                    <label>
+                        <input type="checkbox"
+                            [value]="oblast"
+                            (change)="onOblastChangeIzmena($event)"
+                            [checked]="postojeciRad.oblast.split(',').includes(oblast)">
+                        {{ oblast }}
+                    </label>
+                    }
+                </div>
+                </div>
+
+                <div class="input-row">
+                <label class="form-label">Apstrakt:</label>
+                <textarea [(ngModel)]="postojeciRad.apstrakt" placeholder="Apstrakt" class="recenzija-textarea"></textarea>
+                </div>
+                
+                <div class="authors-table-container">
+                <h4 style="color: black;">Dodaj autora u listu</h4>
+                <table class="authors-table">
+                    <tr>
+                    <th>Autori</th>
+                    <td>{{ postojeciRad.svi_autori }}</td>
+                    </tr>
+                    <tr>
+                    <th>Autori za korespodenciju</th>
+                    <td>{{ postojeciRad.autori_za_korespodenciju }}</td>
+                    </tr>
+                </table>
+                </div>
+
+                <!-- Input za dodavanje autora -->
+                <div class="input-row">
+                <input type="text" [(ngModel)]="autor" placeholder="E-mail autora" class="form-control">
+                <button (click)="dodajAutoraIzmena()">Dodaj autora</button>
+                </div>
+
+                <!-- Input za autora za korespodenciju -->
+                <div class="input-row">
+                <input type="text" [(ngModel)]="autorKorespodencija" placeholder="Autor za korespodenciju" class="form-control">
+                <button (click)="dodajAutoraZaKorespodencijuIzmena()">Dodaj autora za korespodenciju</button>
+                </div>
+
+                <h4 style="color: black;">Prilog rada (PDF)</h4>
+                <input type="file" (change)="onFileSelectedIzmena($event)" class="form-control mb-2">
+
+                <!-- Dugmad u istom redu -->
+                <div class="submit-buttons-row">
+                <button class="btn-edit me-2" (click)="izmeniRad()" [disabled]="postojeciRad.status == 'predat na recenziju'">Izmeni rad</button>
+                <button class="btn btn-danger" (click)="obrisiRad()" [disabled]="postojeciRad.status == 'predat na recenziju'">Obriši rad</button>
+                <button class="btn-step" (click)="predajRad()" [disabled]="postojeciRad.fajl == null || postojeciRad.status == 'predat na recenziju'">Pošalji rad</button>
+                </div>
+
+                @if (message != "") {
+                <div class="error-message mt-2">
+                    <img src="assets/icons/warning.png" width="18" height="18">
+                    {{message}}
+                </div>
+                }
+            }
+        }
+        @else {
+            <div class="mb-3">
+                <label>Konferencija</label>
+                <select [(ngModel)]="konferencija" (change)="onKonferencijaChange()" class="form-select">
+                <option value="" disabled selected>-- Odaberi konferenciju --</option>
+                @for (konferencija of sveKonferencijeOtvoreneZaPredaju; track konferencija.id) {
+                    <option [ngValue]="konferencija">
+                    {{ konferencija.naziv }}
+                    (Predaja otvorena do {{ konferencija.zavrsetak_prijave | date:'dd.MM.yyyy. HH:mm' }})
+                    </option>
+                }
+                </select>
+            </div>
+            <div class="alert alert-warning">Odaberi konferenciju da bi mogao da pređeš na dalje korake predaje radova.</div>
+        }
+    }
+
+        <!-- Pozivi za konferenciju -->
+        @if (activeSection == 'pozivi') {
+        <section class="pozivi-content">
+            <h4>Pozivi za konferenciju</h4>
+            <table class="table table-bordered table-striped pozivi-table">
+                <thead>
+                <tr>
+                    <th>Konferencija</th>
+                    <th>Vreme održavanja</th>
+                    <th>Oblasti kompetentnosti</th>
+                    <th>Akcija</th>
+                </tr>
+                </thead>
+                <tbody>
+                @for (poziv of sviMojiPozivi; track poziv.konferencija?.id) {
+                    <tr>
+                    <td>{{ poziv.konferencija?.naziv }}</td>
+                    <td>{{ poziv.konferencija?.vreme_odrzavanja_od | date:'dd.MM.yyyy. HH:mm' }} - {{ poziv.konferencija?.vreme_odrzavanja_do | date:'dd.MM.yyyy. HH:mm' }}</td>
+                    <td>
+                        <ul class="list-unstyled">
+                        @for (oblast of poziv.oblasti_ocene; track oblast.oblast) {
+                            <li>
+                            {{ oblast.oblast }}: 
+                            <select [(ngModel)]="oblast.ocena" class="form-select form-select-sm d-inline w-auto">
+                                <option [ngValue]="5">5 - ekspert</option>
+                                <option [ngValue]="4">4 - vrlo dobro</option>
+                                <option [ngValue]="3">3 - opšte znanje</option>
+                                <option [ngValue]="2">2 - slabo</option>
+                                <option [ngValue]="1">1 - nije upoznat</option>
+                            </select>
+                            </li>
+                        }
+                        </ul>
+                    </td>
+                    <td><button class="btn btn-success btn-sm" (click)="sacuvajOcene(poziv)">Sačuvaj ocene</button></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            @if (message != "") {
+            <div class="error-message mt-2">
+                <img src="assets/icons/warning.png" width="18" height="18">
+                {{message}}
+            </div>
+            }
+        </section>
+        }
+
+        <!-- Radovi za recenziju -->
+        @if (activeSection == 'recenzije') {
+            <section class="recenzije-section">
+                    <h4>Radovi za recenziju</h4>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                        <tr>
+                            <th>Naziv rada</th>
+                            <th>Naziv konferencije</th>
+                            <th>Rok za recenziju</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @for (recenzija of sveZaRecenziju; track recenzija.rad?.id) {
+                            <tr>
+                            <td>
+                                <a role="link" (click)="predjiNaFormuZaRecenziju(recenzija)">{{ recenzija.rad?.naslov }}</a>
+                            </td>
+                            <td>{{ recenzija.rad?.konferencija?.naziv }}</td>
+                            <td>{{ recenzija.rok | date:'dd.MM.yyyy. HH:mm' }}</td>
+                            <td>{{ recenzija.status }}</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+            </section>
+        }
+    </main>
+    }
+
+  <!-- Footer -->
+  <footer class="white-footer">
+    <p>© 2025 Konferencijski sistem</p>
+  </footer>
+
+</div>

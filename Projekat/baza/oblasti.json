@@ -1,0 +1,21 @@
+[{
+  "_id": {
+    "$oid": "6914ecd420948efb91e738db"
+  },
+  "naziv": "racunarstvo",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ecdb20948efb91e738df"
+  },
+  "naziv": "elektrotehnika",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ece920948efb91e738e5"
+  },
+  "naziv": "telekomunikacije",
+  "__v": 0
+}]

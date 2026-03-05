@@ -1,0 +1,182 @@
+<div class="page-wrapper">
+
+  <div class="background-blur"></div>
+
+  <header class="white-header">
+    <nav>
+      <a class="nav-link" [class.active]="activeSection == 'novaKonferencija'" (click)="setActiveSection('novaKonferencija')">Nova konferencija</a>
+      <a class="nav-link" [class.active]="activeSection == 'novaOblast'" (click)="setActiveSection('novaOblast')">Nova oblast</a>
+      <a class="nav-link" [class.active]="activeSection == 'sveKonferencije'" (click)="setActiveSection('sveKonferencije')">Sve konferencije</a>
+      <a class="nav-link" href="/changePassword">Promeni lozinku</a>
+      <a class="nav-link" (click)="odjaviSe()">Odjavi se</a>
+    </nav>
+  </header>
+
+  <main class="white-box wide-box">
+    @if (activeSection == 'novaKonferencija') {
+        <section class="section nova-konferencija-section">
+            <h3><i class="fas fa-plus-circle"></i> Otvori novu konferenciju</h3>
+
+            <div class="form-group-block">
+                <div class="input-row">
+                    <label class="form-label">Naziv:</label>
+                    <input type="text" [(ngModel)]="nova_konferencija.naziv" class="form-control" placeholder="Unesi naziv konferencije">
+                </div>
+
+                <div class="input-row">
+                    <label class="form-label">Mesto:</label>
+                    <input type="text" [(ngModel)]="nova_konferencija.mesto" class="form-control" placeholder="Unesi mesto održavanja">
+                </div>
+
+                <div class="input-row">
+                    <label class="form-label">Vreme održavanja (od):</label>
+                    <input type="datetime-local" [(ngModel)]="nova_konferencija.vreme_odrzavanja_od" class="form-control">
+                </div>
+
+                <div class="input-row">
+                    <label class="form-label">Vreme održavanja (do):</label>
+                    <input type="datetime-local" [(ngModel)]="nova_konferencija.vreme_odrzavanja_do" class="form-control">
+                </div>
+
+                <div class="input-row">
+                    <label class="form-label">Početak prijave:</label>
+                    <input type="datetime-local" [(ngModel)]="nova_konferencija.pocetak_prijave" class="form-control">
+                </div>
+
+                <div class="input-row">
+                    <label class="form-label">Kraj prijave:</label>
+                    <input type="datetime-local" [(ngModel)]="nova_konferencija.zavrsetak_prijave" class="form-control">
+                </div>
+                
+                <div class="input-row">
+                    <label class="form-label">Max. radova po autoru:</label>
+                    <input type="number" [(ngModel)]="nova_konferencija.ogranicenje_broj_radova" min="1" max="10" class="form-control" style="width: 100px;">
+                </div>
+
+                <div class="oblasti-rada-wrapper">
+                    <label class="form-label">Oblasti konferencije:</label>
+                    <div class="oblasti-rada-group">
+                        @for (oblastItem of sveOblasti; track oblastItem.naziv) {
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    [value]="oblastItem.naziv"
+                                    (change)="onOblastChange($event)"
+                                    [checked]="nova_konferencija.oblast.split(',').includes(oblastItem.naziv)">
+                                {{ oblastItem.naziv }}
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="color: black;">Pozivanje recenzenata</h4>
+            <hr class="section-divider">
+
+            <div class="input-row">
+                <label class="form-label">Izabrani recenzenti:</label>
+                <textarea readonly rows="3" class="recenzija-textarea" style="resize: none;"> {{ izabraniRecenzenti }} </textarea>
+            </div>
+
+            <!-- <div class="recenzenti-table-container">
+                <h5 style="margin-bottom: 3px; margin-top: 3px; text-align: center;">Izabrani recenzenti:</h5>
+                <table class="simple-table" style="text-align: center;">
+                    <thead>
+                        <tr>
+                            <th>Recenzent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (recenzentMejl of izabraniRecenzenti.split(','); track $index) {
+                            @if (recenzentMejl.trim().length > 0) {
+                                <tr>
+                                    <td>{{ recenzentMejl.trim() }}</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div> -->
+
+            <h5 style="color: black; margin-top: 15px;">Pozovi registrovane:</h5>
+            <div class="row-actions">
+                <select [(ngModel)]="izabraniRecenzent" class="custom-select">
+                    <option [ngValue]="undefined" disabled selected>-- Izaberi recenzenta --</option>
+                    @for (r of sviRecenzenti; track r.korisnicko_ime) {
+                        <option [ngValue]="r">
+                            {{ r.ime }} {{ r.prezime }} - {{ r.mejl }}
+                        </option>
+                    }
+                </select>
+                <button class="btn-orange" (click)="dodajRecenzenta()">Dodaj</button>
+            </div>
+
+            <h5 style="color: black; margin-top: 15px;">Pozovi neregistrovanog:</h5>
+            <div class="input-row">
+                <input type="email" [(ngModel)]="mejlNeregistrovanogRecenzenta" placeholder="Unesi mejl neregistrovanog recenzenta" class="form-control" />
+                <button class="btn-orange" (click)="dodajNeregistrovanogRecenzenta()">Pozovi</button>
+            </div>
+
+            <div class="submit-buttons-row" style="margin-top: 25px;">
+                <button class="btn-step" (click)="dodajNovuKonferenciju()">Dodaj novu konferenciju</button>
+            </div>
+
+            @if (message != "") {
+                <div class="error-message mt-2">
+                    <img src="assets/icons/warning.png" width="18" height="18">
+                    {{message}}
+                </div>
+            }
+        </section>
+    }
+
+    @if (activeSection == 'novaOblast') {
+        <section class="section nova-oblast-section" style="max-width: 500px; margin: 0 auto;">
+            <h3><i class="fas fa-edit"></i> Dodaj novu oblast za konferencije</h3>
+
+            <div class="input-row centered-input">
+                <label class="form-label oblast-label">Nova oblast:</label>
+                <input type="text" [(ngModel)]="nova_oblast" class="form-control" placeholder="Unesi naziv nove oblasti">
+            </div>
+            <div class="submit-buttons-row">
+            <button class="btn-step" (click)="dodajNovuOblast()">Dodaj</button>
+            </div>
+            
+            @if (message2 != "") {
+                <div class="error-message mt-2">
+                <img src="assets/icons/warning.png" width="18" height="18">
+                {{message2}}
+                </div>
+            }
+        </section>
+    }
+
+    @if (activeSection == 'sveKonferencije') { 
+        <section class="section sve-konferencije-section">
+            <h3><i class="fas fa-list-alt"></i> Pregled svih konferencija</h3>
+
+            <div class="conference-table-wrapper">
+                <table class="simple-conference-table">
+                    <tbody>
+                        @for (k of sveKonferencije; track k.id) {
+                            <tr>
+                                <td>
+                                    <a role="link" (click)="otvoriDetalje(k)">
+                                        {{ k.naziv }}
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            </section>
+    }
+
+  </main>
+
+  <footer class="white-footer">
+    <p>© 2025 Konferencijski sistem</p>
+  </footer>
+
+</div>

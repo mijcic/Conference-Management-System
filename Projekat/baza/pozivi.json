@@ -1,0 +1,269 @@
+[{
+  "_id": {
+    "$oid": "6914edfe20948efb91e738f0"
+  },
+  "recenzent_mejl": "miaamarjanovicc@gmail.com",
+  "konferencija": {
+    "$oid": "6914edfe20948efb91e738ed"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "racunarstvo",
+      "ocena": 5,
+      "_id": {
+        "$oid": "6914edfe20948efb91e738f1"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914edfe20948efb91e738f4"
+  },
+  "recenzent_mejl": "masamarjanovic@gmail.com",
+  "konferencija": {
+    "$oid": "6914edfe20948efb91e738ed"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914edfe20948efb91e738f5"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ee9920948efb91e738ff"
+  },
+  "recenzent_mejl": "masamarjanovic@gmail.com",
+  "konferencija": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73900"
+      }
+    },
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73901"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73902"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ee9920948efb91e73905"
+  },
+  "recenzent_mejl": "dragicaamarjanovicc@gmail.com",
+  "konferencija": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73906"
+      }
+    },
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73907"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73908"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ee9920948efb91e7390b"
+  },
+  "recenzent_mejl": "vhrvacanin7@gmail.com",
+  "konferencija": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e7390c"
+      }
+    },
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e7390d"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e7390e"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ee9920948efb91e73911"
+  },
+  "recenzent_mejl": "ivanmladenovic7@gmail.com",
+  "konferencija": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73912"
+      }
+    },
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73913"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ee9920948efb91e73914"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ef9b20948efb91e7391e"
+  },
+  "recenzent_mejl": "miaamarjanovicc@gmail.com",
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "racunarstvo",
+      "ocena": 5,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e7391f"
+      }
+    },
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 4,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e73920"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 4,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e73921"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ef9b20948efb91e73924"
+  },
+  "recenzent_mejl": "masamarjanovic@gmail.com",
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e73925"
+      }
+    },
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e73926"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e73927"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914ef9b20948efb91e7392a"
+  },
+  "recenzent_mejl": "dragicaamarjanovicc@gmail.com",
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "oblasti_ocene": [
+    {
+      "oblast": "racunarstvo",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e7392b"
+      }
+    },
+    {
+      "oblast": "elektrotehnika",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e7392c"
+      }
+    },
+    {
+      "oblast": "telekomunikacije",
+      "ocena": 0,
+      "_id": {
+        "$oid": "6914ef9b20948efb91e7392d"
+      }
+    }
+  ],
+  "__v": 0
+}]

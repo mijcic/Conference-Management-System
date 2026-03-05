@@ -1,0 +1,32 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const cors_1 = __importDefault(require("cors"));
+const mongoose_1 = __importDefault(require("mongoose"));
+const korisnik_router_1 = __importDefault(require("./routers/korisnik.router"));
+const oblast_router_1 = __importDefault(require("./routers/oblast.router"));
+const konferencija_router_1 = __importDefault(require("./routers/konferencija.router"));
+const rad_router_1 = __importDefault(require("./routers/rad.router"));
+const recenzija_router_1 = __importDefault(require("./routers/recenzija.router"));
+const path_1 = __importDefault(require("path"));
+const app = (0, express_1.default)();
+app.use((0, cors_1.default)());
+app.use(express_1.default.json());
+mongoose_1.default.connect("mongodb://127.0.0.1:27017/konferencije");
+const connection = mongoose_1.default.connection;
+connection.once("open", () => {
+    console.log("db connection ok");
+});
+const router = express_1.default.Router();
+router.use("/korisnici", korisnik_router_1.default);
+router.use("/oblasti", oblast_router_1.default);
+router.use("/konferencije", konferencija_router_1.default);
+router.use("/radovi", rad_router_1.default);
+router.use("/recenzije", recenzija_router_1.default);
+app.use("/", router);
+app.use("/uploads", express_1.default.static(path_1.default.join(__dirname, "../uploads")));
+app.get('/', (req, res) => { res.send("Hello world!"); });
+app.listen(4000, () => console.log('Express running on port 4000'));

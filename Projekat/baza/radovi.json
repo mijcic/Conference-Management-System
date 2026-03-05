@@ -1,0 +1,120 @@
+[{
+  "_id": {
+    "$oid": "6914f89b6ecc2994d49554e5"
+  },
+  "id": 1,
+  "naslov": "Optimizacija potrošnje energije u IoT mrežama",
+  "kljucne_reci": "IoT, optimizacija, energetska efikasnost",
+  "oblast": "elektrotehnika,racunarstvo",
+  "apstrakt": "Rad prikazuje modele za smanjenje potrošnje energije u Internet of Things mrežama, sa fokusom na adaptivno buđenje uređaja i prenos podataka.",
+  "svi_autori": "miaamarjanovicc@gmail.com,marko.markovic@gmail.com",
+  "autori_za_korespodenciju": "miaamarjanovicc@gmail.com",
+  "fajl": "Rad_1762982043463.pdf",
+  "istorija_fajlova": [
+    {
+      "ime": "Rad_1762982043463.pdf",
+      "datum": {
+        "$date": "2025-11-12T21:14:03.467Z"
+      },
+      "_id": {
+        "$oid": "6914f89b6ecc2994d49554e6"
+      }
+    }
+  ],
+  "autor_koji_salje": {
+    "$oid": "6914c1bc20948efb91e738c3"
+  },
+  "datum_slanja": {
+    "$date": "2025-11-12T21:14:03.455Z"
+  },
+  "konferencija": {
+    "$oid": "6914ee9920948efb91e738fc"
+  },
+  "status": "registrovan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914fc666ecc2994d4955503"
+  },
+  "id": 2,
+  "naslov": "Primena veštačke inteligencije u 5G telekomunikacionim mrežama",
+  "kljucne_reci": "AI, 5G, telekomunikacije, optimizacija mreže",
+  "oblast": "racunarstvo,elektrotehnika,telekomunikacije",
+  "apstrakt": "U radu se analiziraju mogućnosti korišćenja algoritama dubokog učenja za dinamičko upravljanje mrežnim resursima i poboljšanje kvaliteta usluge u 5G mrežama.",
+  "svi_autori": "petar.petrovic@gmail.com,jovan.jovanovic@gmail.com,nikola.nikolic@gmail.com",
+  "autori_za_korespodenciju": "petar.petrovic@gmail.com",
+  "fajl": null,
+  "istorija_fajlova": [],
+  "autor_koji_salje": {
+    "$oid": "6914c1bc20948efb91e738c3"
+  },
+  "datum_slanja": {
+    "$date": "2025-11-12T21:30:14.362Z"
+  },
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "status": "prihvacen",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6914fd426ecc2994d4955529"
+  },
+  "id": 3,
+  "naslov": "Integracija IoT uređaja u pametnim gradovima putem 5G mreža",
+  "kljucne_reci": "IoT, pametni gradovi, 5G, senzori, infrastruktura",
+  "oblast": "telekomunikacije,racunarstvo",
+  "apstrakt": "Rad istražuje arhitekturu i implementaciju sistema za povezivanje IoT uređaja u okviru pametnih gradova, koristeći prednosti 5G mreža za povećanje brzine prenosa i smanjenje latencije. Poseban akcenat stavljen je na sigurnost podataka i skalabilnost sistema.",
+  "svi_autori": "ana.anic@gmail.com,marko.markovic@gmail.com",
+  "autori_za_korespodenciju": "ana.anic@gmail.com",
+  "fajl": "Diplomski_Konferencijski_sistemYU_INFO_2026_1762983234036.pdf",
+  "istorija_fajlova": [
+    {
+      "ime": "Diplomski_Konferencijski_sistemYU_INFO_2026_1762983234036.pdf",
+      "datum": {
+        "$date": "2025-11-12T21:33:54.038Z"
+      },
+      "_id": {
+        "$oid": "6914fd426ecc2994d495552a"
+      }
+    }
+  ],
+  "autor_koji_salje": {
+    "$oid": "6914fcde6ecc2994d495551e"
+  },
+  "datum_slanja": {
+    "$date": "2025-11-12T21:33:54.034Z"
+  },
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "status": "registrovan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6916b2105dd6f17c69276796"
+  },
+  "id": 4,
+  "naslov": "Optimizacija mrežnih protokola za IoT uređaje u 5G okruženju",
+  "kljucne_reci": "5G, IoT, mrežni protokoli, edge computing, optimizacija",
+  "oblast": "racunarstvo,elektrotehnika",
+  "apstrakt": "U radu se analizira performansa postojećih mrežnih protokola pri komunikaciji IoT uređaja u 5G mrežama. Fokus je na optimizaciji latencije, energetske efikasnosti i protoka podataka. Predloženi model koristi adaptivnu kompresiju i edge rutiranje kako bi smanjio kašnjenje pri prenosu kritičnih podataka.",
+  "svi_autori": "marko.markovic@gmail.com,miaamarjanovicc@gmail.com",
+  "autori_za_korespodenciju": "miaamarjanovicc@gmail.com",
+  "fajl": null,
+  "istorija_fajlova": [],
+  "autor_koji_salje": {
+    "$oid": "691692475dd6f17c69276715"
+  },
+  "datum_slanja": {
+    "$date": "2025-11-14T04:37:36.703Z"
+  },
+  "konferencija": {
+    "$oid": "6914ef9b20948efb91e7391b"
+  },
+  "status": "registrovan",
+  "__v": 0
+}]

@@ -1,0 +1,220 @@
+[{
+  "_id": {
+    "$oid": "691506ba6ecc2994d49555ca"
+  },
+  "id": 3,
+  "recenzent_mejl": "miaamarjanovicc@gmail.com",
+  "rad": {
+    "$oid": "6914fd426ecc2994d4955529"
+  },
+  "ocene": {
+    "relevantnost": 10,
+    "originalnost": 9,
+    "primenljivost": 4,
+    "doprinos": 2,
+    "vecPublikovao": 0,
+    "konciznost": 8,
+    "formatiranje": 7,
+    "reference": 3,
+    "naslovOdgovara": 5,
+    "opstaOcena": 24,
+    "ukupnaOcena": 72
+  },
+  "preporuke": {
+    "bezIzmena": true,
+    "tehnickeIzmene": false,
+    "naucnoStrucneIzmene": false,
+    "sustinskeIzmene": false,
+    "odbijaSe": false
+  },
+  "komentari": {
+    "primedbeTehnickePrirode": "",
+    "strucnePrimedbe": "",
+    "sustinskePrimedbe": "",
+    "opstiKomentar": ""
+  },
+  "rok": {
+    "$date": "2025-11-14T22:14:00.000Z"
+  },
+  "status": "poslato koordinatoru",
+  "koordinator": {
+    "$oid": "6914c7d220948efb91e738cb"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "691506ba6ecc2994d49555cc"
+  },
+  "id": 3,
+  "recenzent_mejl": "masamarjanovic@gmail.com",
+  "rad": {
+    "$oid": "6914fd426ecc2994d4955529"
+  },
+  "ocene": {
+    "relevantnost": 9,
+    "originalnost": 10,
+    "primenljivost": 9,
+    "doprinos": 9,
+    "vecPublikovao": 0,
+    "konciznost": 8,
+    "formatiranje": 9,
+    "reference": 5,
+    "naslovOdgovara": 5,
+    "opstaOcena": 28,
+    "ukupnaOcena": 92
+  },
+  "preporuke": {
+    "bezIzmena": true,
+    "tehnickeIzmene": false,
+    "naucnoStrucneIzmene": false,
+    "sustinskeIzmene": false,
+    "odbijaSe": false
+  },
+  "komentari": {
+    "primedbeTehnickePrirode": "",
+    "strucnePrimedbe": "",
+    "sustinskePrimedbe": "",
+    "opstiKomentar": ""
+  },
+  "rok": {
+    "$date": "2025-11-14T22:14:00.000Z"
+  },
+  "status": "poslato koordinatoru",
+  "koordinator": {
+    "$oid": "6914c7d220948efb91e738cb"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6916b8325dd6f17c69276bc0"
+  },
+  "id": 4,
+  "recenzent_mejl": "miaamarjanovicc@gmail.com",
+  "rad": {
+    "$oid": "6914fc666ecc2994d4955503"
+  },
+  "ocene": {
+    "relevantnost": 8,
+    "originalnost": 9,
+    "primenljivost": 8,
+    "doprinos": 9,
+    "vecPublikovao": -2,
+    "konciznost": 9,
+    "formatiranje": 8,
+    "reference": 4,
+    "naslovOdgovara": 4,
+    "opstaOcena": 28,
+    "ukupnaOcena": 84
+  },
+  "preporuke": {
+    "bezIzmena": false,
+    "tehnickeIzmene": false,
+    "naucnoStrucneIzmene": false,
+    "sustinskeIzmene": false,
+    "odbijaSe": false
+  },
+  "komentari": {
+    "primedbeTehnickePrirode": "",
+    "strucnePrimedbe": "",
+    "sustinskePrimedbe": "",
+    "opstiKomentar": ""
+  },
+  "rok": {
+    "$date": "2025-11-17T05:03:00.000Z"
+  },
+  "status": "poslato koordinatoru",
+  "koordinator": {
+    "$oid": "6914c7d220948efb91e738cb"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6916b8325dd6f17c69276bc4"
+  },
+  "id": 5,
+  "recenzent_mejl": "dragicaamarjanovicc@gmail.com",
+  "rad": {
+    "$oid": "6914fc666ecc2994d4955503"
+  },
+  "ocene": {
+    "relevantnost": 0,
+    "originalnost": 0,
+    "primenljivost": 0,
+    "doprinos": 0,
+    "vecPublikovao": 0,
+    "konciznost": 0,
+    "formatiranje": 0,
+    "reference": 0,
+    "naslovOdgovara": 0,
+    "opstaOcena": 0,
+    "ukupnaOcena": 0
+  },
+  "preporuke": {
+    "bezIzmena": false,
+    "tehnickeIzmene": false,
+    "naucnoStrucneIzmene": false,
+    "sustinskeIzmene": false,
+    "odbijaSe": false
+  },
+  "komentari": {
+    "primedbeTehnickePrirode": "",
+    "strucnePrimedbe": "",
+    "sustinskePrimedbe": "",
+    "opstiKomentar": ""
+  },
+  "rok": {
+    "$date": "2025-11-17T05:03:00.000Z"
+  },
+  "status": "poslat na recenziju",
+  "koordinator": {
+    "$oid": "6914c7d220948efb91e738cb"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6916b8325dd6f17c69276bc6"
+  },
+  "id": 5,
+  "recenzent_mejl": "masamarjanovic@gmail.com",
+  "rad": {
+    "$oid": "6914fc666ecc2994d4955503"
+  },
+  "ocene": {
+    "relevantnost": 10,
+    "originalnost": 10,
+    "primenljivost": 10,
+    "doprinos": 8,
+    "vecPublikovao": 0,
+    "konciznost": 9,
+    "formatiranje": 8,
+    "reference": 4,
+    "naslovOdgovara": 5,
+    "opstaOcena": 28,
+    "ukupnaOcena": 92
+  },
+  "preporuke": {
+    "bezIzmena": false,
+    "tehnickeIzmene": false,
+    "naucnoStrucneIzmene": false,
+    "sustinskeIzmene": false,
+    "odbijaSe": false
+  },
+  "komentari": {
+    "primedbeTehnickePrirode": "",
+    "strucnePrimedbe": "",
+    "sustinskePrimedbe": "",
+    "opstiKomentar": ""
+  },
+  "rok": {
+    "$date": "2025-11-17T05:03:00.000Z"
+  },
+  "status": "poslato koordinatoru",
+  "koordinator": {
+    "$oid": "6914c7d220948efb91e738cb"
+  },
+  "__v": 0
+}]
